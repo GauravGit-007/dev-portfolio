@@ -1,0 +1,41 @@
+### Portfolio Customization Keys
+
+This file lists all the locations where personal information and links are currently hardcoded in the portfolio app. Replace these values with your own to customize the app.
+
+1. **Personal Identity**
+   - Name: "Gaurav Jha"
+     - `components/navbar.tsx` (Line 23)
+     - `components/footer.tsx` (Lines 10, 75)
+     - `app/experience/page.tsx` (Metadata title, Line 44)
+     - `app/blog/page.tsx` (Metadata title, Line 33)
+   - Role/Bio:
+     - `components/home/hero-section.tsx` (Tagline: "I Build Scalable Backend & AI Systems That Ship.")
+     - `components/footer.tsx` (Bio: "Backend-focused Full Stack & AI/ML Engineer...")
+
+2. **Social & Contact Links**
+   - GitHub: `https://github.com/gauravjha`
+     - `components/footer.tsx` (Line 46)
+   - LinkedIn: `https://linkedin.com/in/gauravjha`
+     - `components/footer.tsx` (Line 55)
+   - Email: `gaurav@example.com`
+     - `components/footer.tsx` (Line 64)
+
+3. **Resume / Documents**
+   - Resume Path: `/resume.pdf`
+     - `components/home/hero-section.tsx` (Line 26)
+     - *Note: Place your resume PDF in the `public/` directory and name it `resume.pdf`.*
+
+4. **Project Links**
+   - All projects in `lib/data/projects.ts` currently use `https://github.com/gauravjha`. 
+   - You should update the `githubUrl` field for each project in the `projects` array (Lines 31, 62, 93, 124, 155).
+
+5. **Content Data (Experience & Blog)**
+   - Professional Experience: `app/experience/page.tsx`
+     - Update the `experiences` array (Lines 4-41) with your own roles, companies, and achievements.
+   - Blog Posts: `app/blog/page.tsx`
+     - Update the `blogPosts` array (Lines 5-30) with your own articles.
+   - Education: `app/experience/page.tsx` (Lines 97-101)
+
+6.  **Stats/Skills (Optional)**
+    - Skills & Technologies: `lib/data/skills.ts`
+    - Home Stats: `components/home/stats-section.tsx`
