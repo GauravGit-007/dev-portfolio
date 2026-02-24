@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { Container } from '@/components/container';
 import { SectionTitle } from '@/components/section-title';
@@ -5,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { featuredProjects } from '@/lib/data/projects';
 import { Github, ExternalLink } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function ProjectsSection() {
   return (
@@ -16,7 +19,12 @@ export function ProjectsSection() {
 
         <div className="space-y-8">
           {featuredProjects.map((project) => (
-            <div key={project.id} className="border border-border rounded-lg p-8 hover:border-foreground/30 hover:bg-muted/30 transition-all group relative">
+            <motion.div
+              key={project.id}
+              whileHover={{ y: -5, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="border border-border rounded-lg p-8 hover:border-foreground/30 hover:bg-muted/30 transition-all group relative"
+            >
               <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-0">
                 <span className="sr-only">View {project.name} Details</span>
               </Link>
@@ -66,7 +74,7 @@ export function ProjectsSection() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

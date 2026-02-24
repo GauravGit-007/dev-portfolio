@@ -57,14 +57,14 @@ export default function ContactPage() {
               <h3 className="text-xl font-semibold mb-6">Connect</h3>
               <div className="space-y-4">
                 <a
-                  href="mailto:gaurav@example.com"
+                  href="mailto:007gouravjha@gmail.com"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Mail className="w-5 h-5" />
-                  <span>gaurav@example.com</span>
+                  <span>007gouravjha@gmail.com</span>
                 </a>
                 <a
-                  href="https://linkedin.com/in/gauravjha"
+                  href="https://www.linkedin.com/in/gaurav-jha-06516a296"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
@@ -73,7 +73,7 @@ export default function ContactPage() {
                   <span>LinkedIn</span>
                 </a>
                 <a
-                  href="https://github.com/gauravjha"
+                  href="https://github.com/GauravGit-007"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"

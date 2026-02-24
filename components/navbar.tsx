@@ -12,12 +12,37 @@ const navItems = [
   { label: 'Contact', href: '/contact' }
 ];
 
+import { motion, useScroll, useTransform } from 'framer-motion';
+
 export function Navbar() {
   const pathname = usePathname();
+  const { scrollY } = useScroll();
+
+  const height = useTransform(scrollY, [0, 100], ['80px', '64px']);
+  const backgroundColor = useTransform(
+    scrollY,
+    [0, 100],
+    ['rgba(255, 255, 255, 0)', 'rgba(255, 255, 255, 0.8)']
+  );
+  const borderBottomColor = useTransform(
+    scrollY,
+    [0, 100],
+    ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.1)']
+  );
+  const backdropBlur = useTransform(scrollY, [0, 100], ['blur(0px)', 'blur(12px)']);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <Container className="py-4">
+    <motion.header
+      style={{
+        height,
+        backgroundColor,
+        borderBottomColor,
+        backdropFilter: backdropBlur,
+        WebkitBackdropFilter: backdropBlur
+      }}
+      className="fixed top-0 left-0 right-0 z-50 border-b flex items-center transition-shadow duration-300"
+    >
+      <Container className="w-full">
         <div className="flex items-center justify-between">
           <Link href="/" className="font-bold text-lg hover:text-muted-foreground transition-colors">
             Gaurav Jha
@@ -58,6 +83,6 @@ export function Navbar() {
           </div>
         </div>
       </Container>
-    </header>
+    </motion.header>
   );
 }
