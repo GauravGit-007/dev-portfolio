@@ -1,235 +1,342 @@
-import { Project, CaseStudy } from '../types';
+import { Project } from '../types';
+
+const gh = (repo: string) => `https://github.com/GauravGit-007/${repo}`;
 
 export const projects: Project[] = [
   {
-    id: '1',
+    slug: 'sharingan',
+    name: 'Sharingan',
+    kind: 'Stream clipper',
+    year: '2026',
+    line: 'Watches a whole game stream and cuts the moments worth posting.',
+    summary:
+      'Most clippers only read the transcript, so a silent boss win is invisible to them. Sharingan also reads the picture: what is on screen, the boss’s name, and the health bar itself. It turns long streams and podcasts into vertical shorts.',
+    how: [
+      'A visual analyzer adds what is on screen to the transcript, so clips are picked from what is seen as well as what is said.',
+      'A boss-bar detector logs every attempt: health at the start, health at the end, and whether the boss was beaten.',
+      'Each game has its own folder with a guide and a profile, so no game is hard-coded.',
+      'A long-form mode condenses a whole stream into one four-act story video, entirely on your own computer.',
+    ],
+    facts: [],
+    stack: ['Python', 'OpenCV', 'FFmpeg', 'Claude Code'],
+    repo: gh('Sharingan'),
+    media: { src: '/work/sharingan.jpg', alt: 'A boss fight with the boss name, a health of 27% and the result “boss beaten” read from the screen', caption: 'Real output on my own Phantom Blade Zero stream. Nobody says a word in this fight.' },
+    credit: 'A fork of ClipKaro by Aman Upadhyay. I added the visual analyzer, the health-bar reader, game profiles and long-form mode.',
+    color: '#ff5a43',
+    sprite: 'eye',
+    tier: 'main',
+  },
+  {
+    slug: 'medusa',
+    name: 'Medusa',
+    kind: 'Eyes for Claude Code',
+    year: '2026',
+    line: 'Pictures and video in, text an AI agent can reason about out.',
+    summary:
+      'A Claude Code plugin that tells an agent what is on screen, what the text says, and where the action is in a long video. It runs on local models and needs no API key.',
+    how: [
+      'look describes a picture or a video frame and reads the text on it with Florence-2.',
+      'watch finds the events in a whole video from sound and motion, then describes them with Qwen2-VL.',
+      'hud reads a game’s health bar straight from the pixels, with no model at all.',
+    ],
+    facts: [
+      { value: '47 of 47', label: 'boss fights found with the health bar' },
+      { value: '46 of 47', label: 'found from long loud stretches alone' },
+      { value: '21 of 47', label: 'found by the usual method, sudden loud moments' },
+    ],
+    factsNote: 'Two Phantom Blade Zero streams, 2.5 and 2 hours long.',
+    stack: ['Python', 'Florence-2', 'Qwen2-VL', 'OpenCV', 'FFmpeg'],
+    repo: gh('Medusa'),
+    media: { src: '/work/medusa-live.mp4', poster: '/work/medusa-live.jpg', alt: 'Medusa reading a boss’s health bar during a fight', caption: 'Medusa reading the boss’s health, frame by frame, until the win.' },
+    color: '#2fbf71',
+    sprite: 'snake',
+    tier: 'main',
+  },
+  {
+    slug: 'daredevil',
+    name: 'Daredevil',
+    kind: 'Ears for Claude Code',
+    year: '2026',
+    line: 'Hears the voice buried under loud game sound, and writes it down.',
+    summary:
+      'Streamers talk over explosions, and normal transcription gives up. Daredevil separates the voice from the game, boosts each line and transcribes it alone. Everything stays on your own computer.',
+    how: [
+      'Demucs splits the voice from the game sound.',
+      'Each spoken line is found, boosted and passed to Whisper by itself.',
+      'Every line comes back with how loud the voice was and how loud the game was under it.',
+    ],
+    facts: [
+      { value: '30% → 52%', label: 'of words recovered when the game is 5 dB louder' },
+      { value: '18% → 32%', label: 'of words recovered when the game is 10 dB louder' },
+    ],
+    factsNote: 'Plain transcription compared with Daredevil on one 20-second Hinglish sample, so a small test. At 10 dB it also makes up more words.',
+    stack: ['Python', 'Demucs', 'faster-whisper', 'FFmpeg'],
+    repo: gh('Daredevil'),
+    media: { src: '/work/daredevil.mp4', poster: '/work/daredevil.jpg', alt: 'Two waveforms: the noisy microphone, and the voice Daredevil pulled out of it', caption: 'Plain transcription stops halfway. Daredevil keeps hearing, though not every word is right.' },
+    color: '#e5263a',
+    sprite: 'ear',
+    tier: 'main',
+  },
+  {
+    slug: 'pokeplay',
+    name: 'PokePlay',
+    kind: 'GBA in the browser',
+    year: '2026',
+    line: 'Game Boy Advance games in a browser tab, on a computer or a phone.',
+    summary:
+      'Open the page, load a .gba file and play. There is nothing to install and no account. It is plain JavaScript with no dependencies and no build step.',
+    how: [
+      'The console runs entirely on your device: processor, memory, graphics and sound.',
+      'Sound has its own thread, so music keeps its normal pitch even at 8× speed.',
+      'Ten save states per game are kept in your browser, with an undo for loading the wrong one.',
+      'Touch controls can be moved and resized to fit your thumbs.',
+    ],
+    facts: [
+      { value: '10', label: 'save states for every game' },
+      { value: '8×', label: 'top speed setting' },
+      { value: '0', label: 'dependencies' },
+    ],
+    stack: ['JavaScript', 'Canvas', 'Web Audio'],
+    repo: gh('Game-Boy-Advance-Emu-on-Browser'),
+    live: 'https://game-boy-advance-emu-on-browser.vercel.app',
+    media: { src: '/work/pokeplay.jpg', alt: 'PokePlay running on a computer and on a phone', caption: 'The same player on a computer and on a phone.' },
+    credit: 'The emulator core is based on GBA.js by Jeffrey Pfau (endrift).',
+    color: '#5cc8ff',
+    sprite: 'pad',
+    tier: 'main',
+  },
+  {
+    slug: 'turboquant',
+    name: 'TurboQuant',
+    kind: 'KV cache compressor',
+    year: '2026',
+    line: 'Halves an LLM’s short-term memory so long prompts fit on a small GPU.',
+    summary:
+      'A language model’s key-value cache grows with every token until a small GPU runs out of memory. TurboQuant stores that cache as int8 instead of fp16 while the model generates. The model itself needs no retraining.',
+    how: [
+      'Asymmetric int8 quantization, with a scale and zero point for each token.',
+      'A custom generation loop compresses the cache at every step, through the Hugging Face DynamicCache.',
+      'Ships as a FastAPI service with a Gradio demo and a Docker setup.',
+    ],
+    facts: [
+      { value: '1.9×', label: 'cache compression' },
+      { value: '47%', label: 'less cache memory: 46.99 MB down to 24.96 MB' },
+      { value: '0.000035', label: 'mean squared reconstruction error' },
+    ],
+    factsNote: 'From the project’s stress test on an RTX 3050.',
+    stack: ['Python', 'PyTorch', 'HF Transformers', 'FastAPI', 'Gradio', 'Docker'],
+    repo: gh('TurboQuant'),
+    live: 'https://huggingface.co/spaces/gauravonhuggingface/TurboQuant-KV-Compressor',
+    color: '#ffd23f',
+    sprite: 'chip',
+    tier: 'main',
+  },
+  {
+    slug: 'bharat-samvidhan-ai',
+    name: 'Bharat Samvidhan AI',
+    kind: 'Legal search with RAG',
+    year: '2026',
+    line: 'Ask the Constitution of India a question, and see the sections behind the answer.',
+    summary:
+      'A retrieval system over the Constitution of India and the main legal codes. It answers in plain English and cites its sections. It can run fully offline with Ollama, or on Groq when hosted.',
+    how: [
+      'Meaning-based search (ChromaDB) and exact keyword search (BM25) run together.',
+      'Questions are routed to constitutional or statutory law before the search.',
+      'Neighbouring sections are pulled in, so definitions and exceptions are not lost.',
+      'A playground page shows each step: search hits, keyword matches, prompt and latency.',
+    ],
+    facts: [{ value: '2,770+', label: 'legal sections indexed' }],
+    stack: ['Python', 'FastAPI', 'ChromaDB', 'BM25', 'SQLite', 'Ollama', 'Groq', 'Docker'],
+    repo: gh('Bharat-Samvidhan-Ai'),
+    live: 'https://huggingface.co/spaces/gauravonhuggingface/bharat_samvidhan_ai',
+    color: '#ff9a3d',
+    sprite: 'law',
+    tier: 'main',
+  },
+  {
     slug: 'nolan-video-automation',
     name: 'NOLAN',
-    tagline: 'Prompt-to-Video Automation System',
-    description: 'Multi-stage AI pipeline orchestrating video generation on Azure with n8n workflow automation.',
-    longDescription: 'NOLAN is a production-grade automation system that transforms text prompts into complete video outputs through a sophisticated multi-model pipeline. Built on Azure infrastructure with n8n orchestration, it handles prompt processing, multiple AI model coordination, video generation, and delivery.',
-    impact: [
-      'Automated entire video production workflow',
-      'Reduced video generation time by 85%',
-      'Successfully orchestrated 4 different AI models',
-      'Processed 500+ video requests in production'
+    kind: 'Script to video',
+    year: '2025',
+    line: 'A plain-language script goes in, a finished MP4 comes out.',
+    summary:
+      'A pipeline that plans, shoots, voices and edits a short film from text. A web studio shows each stage as it finishes, with a preview and a download at the end.',
+    how: [
+      'A GPT model writes a style bible and plans the scenes; DALL·E 3 draws a reference frame.',
+      'Sora on Azure generates each clip, and Azure Speech adds the narration.',
+      'Every clip is set to one size and frame shape before joining, so the picture never jumps.',
+      'FFmpeg adds transitions and grading, and FastAPI tracks the jobs and streams the video.',
     ],
-    techStack: ['Python', 'FastAPI', 'n8n', 'Azure', 'Redis', 'Webhooks', 'Docker'],
-    architecture: 'Microservices architecture with n8n orchestration layer. FastAPI backend handles model inference, Redis manages job queues, Azure blob storage for asset management. Webhook-driven async processing pipeline.',
-    challenges: [
-      'Coordinating multiple AI models with different latencies',
-      'Managing GPU resources efficiently across concurrent requests',
-      'Implementing robust retry logic for failed generations',
-      'Optimizing video encoding pipeline for quality and speed'
-    ],
-    results: [
-      '85% reduction in manual video creation time',
-      '99.2% uptime across production deployments',
-      'Sub-30s response time for standard prompts',
-      'Successfully scaled to handle concurrent requests'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007/NOLAN-Prompt-To-Video-Module',
-    featured: true,
-    category: 'ai-ml'
+    facts: [],
+    stack: ['Python', 'FastAPI', 'Azure OpenAI', 'Azure Speech', 'FFmpeg'],
+    repo: gh('NOLAN-Prompt-To-Video-Module'),
+    color: '#b9a7ff',
+    sprite: 'film',
+    tier: 'main',
   },
   {
-    id: '2',
+    slug: 'cine-emoji',
+    name: 'Cine Emoji',
+    kind: 'Party game',
+    year: '2026',
+    line: 'Guess the movie from its emojis. Every round is new.',
+    summary:
+      'There is no fixed list of movies. A Llama 3.1 70B model writes each round for the genre you pick, Hollywood or Bollywood, and remembers what you have already played.',
+    how: [
+      'Two modes: type the title, or choose from four with believable decoys.',
+      'Hints include a word reveal and a 50/50.',
+      'The server keeps a list of played movies so a session does not repeat itself.',
+    ],
+    facts: [],
+    stack: ['JavaScript', 'FastAPI', 'NVIDIA NIM', 'Llama 3.1 70B'],
+    repo: gh('Cine_emoji'),
+    live: 'https://cine-emoji.vercel.app',
+    color: '#ff8fc7',
+    sprite: 'grin',
+    tier: 'main',
+  },
+  {
+    slug: 'udaan',
+    name: 'Udaan',
+    kind: 'Flight dashboard',
+    year: '2026',
+    line: 'Search routes and see flight data and prices in one place.',
+    summary: 'A flight and travel dashboard: a React frontend over a Flask API that combines two aviation data sources.',
+    how: [
+      'Flask routes combine AviationStack and TravelPayouts data.',
+      'The React dashboard has flight search, charts, themes and several languages.',
+    ],
+    facts: [],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Flask'],
+    repo: gh('Udaan'),
+    live: 'https://udaan-bice.vercel.app',
+    color: '#4f8cff',
+    sprite: 'plane',
+    tier: 'main',
+  },
+  {
     slug: 'harvest-signal-trading',
     name: 'Harvest Signal',
-    tagline: 'ML-Powered NASDAQ Trading System',
-    description: 'Time-series prediction model achieving 74% accuracy on NASDAQ data with FastAPI inference backend.',
-    longDescription: 'A machine learning trading system that analyzes historical market data to predict short-term price movements. Built with scikit-learn and deployed via FastAPI, the system processes real-time market feeds and generates trading signals.',
-    impact: [
-      '74% prediction accuracy on test data',
-      'Real-time inference under 100ms',
-      'Processed 10M+ data points for training',
-      'Production-ready API with comprehensive monitoring'
+    kind: 'Trading research',
+    year: '2025',
+    line: 'An experiment in turning prices and news into trading signals.',
+    summary:
+      'A research system that combines price history, news sentiment and model predictions into buy, sell or hold decisions, then checks those decisions against what the market did next.',
+    how: [
+      'LightGBM, LSTM and reinforcement-learning models feed one decision layer.',
+      'Out-of-date data is detected, and those symbols are skipped in automatic runs.',
+      'Every decision is stored, so it can be scored later against real prices.',
     ],
-    techStack: ['Python', 'FastAPI', 'scikit-learn', 'pandas', 'PostgreSQL', 'Redis', 'Docker'],
-    architecture: 'Three-tier architecture: Data ingestion layer (market feeds), ML inference engine (FastAPI), and results storage (PostgreSQL). Redis caching for frequently accessed predictions. Dockerized deployment on AWS EC2.',
-    challenges: [
-      'Handling high-frequency market data ingestion',
-      'Feature engineering from raw OHLCV data',
-      'Preventing overfitting in time-series models',
-      'Implementing real-time inference with acceptable latency'
-    ],
-    results: [
-      '74% directional accuracy on NASDAQ test set',
-      'Sub-100ms inference latency p99',
-      'Backtested across 3 years of historical data',
-      'Automated retraining pipeline for model updates'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007/trade_managment_git',
-    featured: true,
-    category: 'ai-ml'
+    facts: [],
+    stack: ['Python', 'LightGBM', 'PyTorch', 'PostgreSQL'],
+    repo: gh('trade_managment_git'),
+    color: '#9be564',
+    sprite: 'chart',
+    tier: 'archive',
   },
   {
-    id: '3',
+    slug: 'automation-workflows',
+    name: 'n8n Workshop',
+    kind: 'Automation workflows',
+    year: '2026',
+    line: 'Ready-to-import workflows: voice assistant, inbox summaries, receipt reading.',
+    summary: 'A collection of n8n workflows I built for real tasks. Each is a JSON file you can import and connect to your own accounts.',
+    how: [
+      'A personal assistant that takes voice or text.',
+      'Gmail summaries sent to Telegram.',
+      'A photo of a receipt becomes a structured record.',
+      'A Telegram bot for stock analysis.',
+    ],
+    facts: [],
+    stack: ['n8n', 'Gemini', 'Perplexity', 'Telegram', 'WhatsApp'],
+    repo: gh('n8n-workshop'),
+    color: '#ff7a59',
+    sprite: 'flow',
+    tier: 'archive',
+  },
+  {
+    slug: 'real-achievements',
+    name: 'Real Achievements',
+    kind: 'Goal tracker',
+    year: '2026',
+    line: 'Small daily wins on a heatmap, adding up to a bigger goal.',
+    summary: 'A habit and goal tracker with GitHub-style heatmaps and a daily log. You can try it as a guest.',
+    how: ['A React client talks to an Express API.', 'Goals, thoughts and tracking are stored in MongoDB Atlas.'],
+    facts: [],
+    stack: ['React', 'TypeScript', 'Express', 'MongoDB'],
+    repo: gh('Real_achivements'),
+    live: 'https://real-achivements.vercel.app',
+    color: '#58d6c4',
+    sprite: 'tick',
+    tier: 'archive',
+  },
+  {
+    slug: 'glove-compliance-detection',
+    name: 'Glove Check',
+    kind: 'Factory safety vision',
+    year: '2026',
+    line: 'Spots bare hands where gloves are required.',
+    summary: 'A YOLOv8 model that tells gloved hands from bare ones in factory photos, built as a technical assessment.',
+    how: ['YOLOv8n trained locally on a CPU with early stopping.', 'A command-line script writes annotated images and a JSON log for each one.'],
+    facts: [],
+    stack: ['Python', 'YOLOv8', 'PyTorch'],
+    repo: gh('glove-compliance-detection'),
+    color: '#ffc27a',
+    sprite: 'hand',
+    tier: 'archive',
+  },
+  {
     slug: 'yolov5-object-detection',
-    name: 'YOLOv5 Real-Time Detection',
-    tagline: 'Production Object Detection Pipeline',
-    description: 'OpenCV-based real-time object detection system with structured JSON outputs and REST API.',
-    longDescription: 'A production-ready object detection service built on YOLOv5, providing real-time inference through a FastAPI endpoint. Supports batch processing, confidence thresholding, and structured output formats.',
-    impact: [
-      'Real-time detection at 30+ FPS',
-      '80+ object classes supported',
-      'RESTful API for easy integration',
-      'Deployed for security monitoring use case'
+    name: 'YOLOv5 Face-off',
+    kind: 'Model comparison',
+    year: '2025',
+    line: 'The nano and small YOLOv5 models, compared on the same ten images.',
+    summary: 'Two parts: a detection summary for a short video, and a side-by-side test of YOLOv5n and YOLOv5s packaged with Docker.',
+    how: ['Detection runs on every fifth frame and reports objects per class.', 'Both models are measured on time, detections and class variety.'],
+    facts: [
+      { value: '0.12 s vs 0.18 s', label: 'average time per image, nano vs small' },
+      { value: '177 vs 195', label: 'objects detected, nano vs small' },
     ],
-    techStack: ['Python', 'YOLOv5', 'OpenCV', 'FastAPI', 'PyTorch', 'Docker', 'NVIDIA CUDA'],
-    architecture: 'Containerized inference service with GPU acceleration. FastAPI handles HTTP requests, OpenCV preprocesses frames, YOLOv5 performs detection, post-processing formats results as structured JSON.',
-    challenges: [
-      'Optimizing inference speed without sacrificing accuracy',
-      'Managing GPU memory for concurrent requests',
-      'Implementing efficient frame preprocessing',
-      'Handling video streams and batch image processing'
-    ],
-    results: [
-      'Achieved 30+ FPS on 1080p video streams',
-      'mAP@0.5 of 0.85 on custom dataset',
-      'Deployed in production for security monitoring',
-      'REST API serving 1000+ requests per day'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007/ObjectDetection-and-Comparison',
-    featured: true,
-    category: 'ai-ml'
+    factsNote: 'Ten images, as recorded in the repo’s results file.',
+    stack: ['Python', 'YOLOv5', 'OpenCV', 'Docker'],
+    repo: gh('ObjectDetection-and-Comparison'),
+    color: '#8fd3ff',
+    sprite: 'box',
+    tier: 'archive',
   },
   {
-    id: '4',
     slug: 'omnitrix-os',
     name: 'Omnitrix OS',
-    tagline: 'Custom Operating System Built from Scratch',
-    description: 'Bare-metal OS written in C and x86 Assembly with custom bootloader and kernel.',
-    longDescription: 'A minimal operating system built from the ground up to understand low-level system programming. Features custom bootloader, kernel with basic process management, memory management, and VGA text mode output.',
-    impact: [
-      'Boots directly on x86 hardware',
-      'Custom memory manager implementation',
-      'Basic process scheduling',
-      'VGA driver for console output'
-    ],
-    techStack: ['C', 'x86 Assembly', 'GNU Make', 'QEMU', 'GDB'],
-    architecture: 'Two-stage bootloader: Stage 1 (512 bytes) loads Stage 2, which loads the kernel. Kernel implements protected mode, GDT, IDT, basic paging, and a simple round-robin scheduler.',
-    challenges: [
-      'Understanding x86 protected mode and paging',
-      'Debugging without standard debugging tools',
-      'Implementing interrupt handling correctly',
-      'Managing memory without standard library functions'
-    ],
-    results: [
-      'Successfully boots on real hardware and QEMU',
-      'Handles keyboard interrupts correctly',
-      'Implements basic memory protection',
-      'Achieved stable context switching between processes'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007/Omnitrix-os',
-    featured: true,
-    category: 'systems'
+    kind: 'Bare-metal experiment',
+    year: '2025',
+    line: 'Boots, and says hello. Written to learn what happens before main().',
+    summary: 'A tiny 32-bit kernel in C and assembly that boots through GRUB and prints a welcome message. Small on purpose: it was my way into how computers start.',
+    how: ['An assembly entry point with a multiboot header hands over to a C kernel.', 'The kernel writes straight to VGA text memory.', 'Built with an i686 cross-compiler and run in QEMU.'],
+    facts: [],
+    stack: ['C', 'x86 Assembly', 'GRUB', 'QEMU'],
+    repo: gh('Omnitrix-os'),
+    color: '#7dff5a',
+    sprite: 'watch',
+    tier: 'archive',
   },
   {
-    id: '5',
-    slug: 'automation-workflows',
-    name: 'Enterprise Automation Suite',
-    tagline: '15+ Production Automation Workflows',
-    description: 'n8n-based automation infrastructure handling data pipelines, notifications, and integrations.',
-    longDescription: 'A comprehensive automation platform built with n8n, managing various enterprise workflows including data synchronization, notification systems, reporting automation, and third-party integrations.',
-    impact: [
-      '15+ workflows in production',
-      '500+ daily automated tasks',
-      '90% reduction in manual operations',
-      'Zero-downtime deployments'
-    ],
-    techStack: ['n8n', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Webhooks', 'Cron'],
-    architecture: 'Self-hosted n8n instance with PostgreSQL for workflow storage. Redis for caching and rate limiting. Docker Compose orchestration. Webhook endpoints for external triggers.',
-    challenges: [
-      'Designing fault-tolerant workflows',
-      'Managing secrets and credentials securely',
-      'Implementing proper error handling and retry logic',
-      'Monitoring workflow health and performance'
-    ],
-    results: [
-      '99.5% workflow success rate',
-      'Average execution time under 5 seconds',
-      'Automated 500+ daily repetitive tasks',
-      'Saved 20+ hours per week in manual work'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007/n8n-workshop',
-    featured: true,
-    category: 'automation'
-  },
-  {
-    id: '6',
     slug: 'ai-chatbot-microservices',
-    name: 'AI Chatbot Microservices',
-    tagline: 'Modular NLP Chatbot Platform',
-    description: 'Microservices-based chatbot architecture with independent NLP and routing services.',
-    longDescription: 'A scalable chatbot platform designed using microservices. It features independent modules for natural language processing, intent handling, and message routing, allowing for easy expansion and integration with various communication channels.',
-    impact: [
-      'Architected modular NLP pipeline',
-      'Implemented async routing services',
-      'Scaled to handle multiple concurrent users',
-      'Designed for easy third-party integration'
-    ],
-    techStack: ['Python', 'FastAPI', 'Redis', 'Docker', 'NLP', 'Microservices'],
-    architecture: 'Modular microservices connected via REST APIs and message queues. Each service (intent, NLP, router) scales independently.',
-    challenges: [
-      'Managing state across distributed services',
-      'Ensuring low-latency intent recognition',
-      'Handling asynchronous message delivery',
-      'Securing inter-service communication'
-    ],
-    results: [
-      'Achieved sub-200ms response time per turn',
-      'Successfully integrated with Slack and Telegram',
-      'Modular design reduced development time for new features by 40%',
-      'Deployed on AWS using Docker containers'
-    ],
-    githubUrl: 'https://github.com/GauravGit-007',
-    featured: false,
-    category: 'ai-ml'
-  }
-];
-
-export const caseStudies: CaseStudy[] = [
-  {
-    ...projects[0],
-    problemStatement: 'Content creators needed a way to rapidly generate videos from text prompts, but existing solutions were either too expensive, too slow, or required significant technical knowledge to operate. Manual video creation workflows involved coordinating multiple AI tools, managing asset storage, and handling complex encoding pipelines.',
-    solution: 'Built NOLAN, an end-to-end automated video generation system that accepts text prompts via API and returns complete videos. The system orchestrates multiple AI models through n8n workflows, manages GPU resources efficiently, and handles all asset processing automatically.',
-    technicalDetails: [
-      'Implemented FastAPI microservices for each AI model (text-to-image, image-to-video, audio generation)',
-      'Designed n8n workflow orchestration with conditional branching and error recovery',
-      'Built Redis-based job queue system for managing concurrent requests',
-      'Implemented Azure Blob Storage integration for asset management',
-      'Created webhook-driven async processing pipeline for long-running tasks',
-      'Deployed GPU-accelerated Docker containers on Azure VMs',
-      'Implemented comprehensive logging and monitoring with Prometheus'
-    ],
-    metrics: [
-      { label: 'Processing Time Reduction', value: '85%' },
-      { label: 'System Uptime', value: '99.2%' },
-      { label: 'Videos Generated', value: '500+' },
-      { label: 'Average Response Time', value: '<30s' }
-    ]
+    name: 'Odd Jobs Chatbot',
+    kind: 'Early web project',
+    year: '2025',
+    line: 'One of my first sites: a request service with a chatbot on the front.',
+    summary: 'An early project in plain HTML, CSS and JavaScript: a multi-page service site with request forms and a chatbot page.',
+    how: ['Static pages with no framework.', 'The chatbot page and the forms are written in plain JavaScript.'],
+    facts: [],
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    repo: gh('AI-Chatbot-Microservices'),
+    live: 'https://ai-chatbot-microservices.vercel.app',
+    color: '#d6c8ff',
+    sprite: 'chat',
+    tier: 'archive',
   },
-  {
-    ...projects[1],
-    problemStatement: 'Traditional trading strategies rely on technical indicators and manual analysis, which is time-consuming and prone to emotional bias. There was a need for a data-driven approach that could analyze market patterns and generate actionable signals in real-time.',
-    solution: 'Developed Harvest Signal, a machine learning system that processes historical NASDAQ data to predict short-term price movements. The system uses engineered features from OHLCV data, trains on years of market history, and provides real-time predictions through a production API.',
-    technicalDetails: [
-      'Engineered 50+ features from raw OHLCV data including moving averages, momentum indicators, and volatility measures',
-      'Implemented time-series cross-validation to prevent lookahead bias',
-      'Built FastAPI inference service with sub-100ms latency requirements',
-      'Designed PostgreSQL schema for efficient time-series data storage',
-      'Implemented Redis caching layer for frequently accessed predictions',
-      'Created automated retraining pipeline triggered by model drift detection',
-      'Deployed on AWS EC2 with auto-scaling based on request volume'
-    ],
-    metrics: [
-      { label: 'Prediction Accuracy', value: '74%' },
-      { label: 'Inference Latency (p99)', value: '<100ms' },
-      { label: 'Training Data Points', value: '10M+' },
-      { label: 'Backtesting Period', value: '3 years' }
-    ]
-  }
 ];
 
-export const featuredProjects = projects.filter(p => p.featured);
+export const mainProjects = projects.filter((p) => p.tier === 'main');
+export const archiveProjects = projects.filter((p) => p.tier === 'archive');
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

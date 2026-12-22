@@ -1,47 +1,35 @@
+export interface Fact {
+  value: string;
+  label: string;
+}
+
+export interface Media {
+  src: string;
+  poster?: string;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
-  id: string;
   slug: string;
   name: string;
-  tagline: string;
-  description: string;
-  longDescription: string;
-  impact: string[];
-  techStack: string[];
-  architecture: string;
-  challenges: string[];
-  results: string[];
-  githubUrl: string;
-  featured: boolean;
-  category: 'ai-ml' | 'systems' | 'automation' | 'backend';
-}
-
-export interface CaseStudy extends Project {
-  problemStatement: string;
-  solution: string;
-  technicalDetails: string[];
-  metrics: Array<{ label: string; value: string }>;
-}
-
-export interface Skill {
-  name: string;
-  category: 'backend' | 'ai-ml' | 'automation' | 'cloud' | 'database' | 'frontend';
-}
-
-export interface ContactSubmission {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  published: boolean;
-  publishedAt: string;
-  readingTime: number;
-  tags: string[];
+  /** What it is, in a few words. Printed on the cartridge. */
+  kind: string;
+  year: string;
+  /** One sentence for lists and the console screen. */
+  line: string;
+  summary: string;
+  how: string[];
+  /** Only figures that the project's own repo backs up. */
+  facts: Fact[];
+  factsNote?: string;
+  stack: string[];
+  repo: string;
+  live?: string;
+  media?: Media;
+  credit?: string;
+  /** Cartridge label colour. */
+  color: string;
+  sprite: string;
+  tier: 'main' | 'archive';
 }
