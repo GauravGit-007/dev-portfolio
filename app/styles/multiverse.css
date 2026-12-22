@@ -4,6 +4,11 @@
 .switch summary::-webkit-details-marker { display: none; }
 .switch summary:hover { animation: hum-on .22s linear infinite; }
 .switch[open] summary { animation: none; }
+.switch summary { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.switch summary:active { animation: hum-on .12s linear infinite; }
+.switch .hole { transition: scale .5s cubic-bezier(.2, 1.4, .4, 1); }
+.switch summary:is(:hover, :active) .hole { scale: 1.22; }
+.switch summary:active .flow { animation-duration: .3s; }
 .switch summary:focus-visible { outline: 3px solid #ff7a1f; outline-offset: 4px; }
 .switch .hole { width: 42px; }
 .portal { position: absolute; right: 0; bottom: calc(100% + 14px); width: min(340px, 100vw - 20px); padding: 16px; border-radius: 18px; background: #0d0a12; color: #fff3df; box-shadow: 0 0 0 2px #fff3df, 0 12px 40px #0007; transform-origin: calc(100% - 180px) calc(100% + 34px); animation: emerge .45s cubic-bezier(.2, 1.2, .4, 1); }
@@ -21,9 +26,15 @@
 .worlds a.world:hover { background: #45384f; }
 .worlds a.world[aria-current] { background: #ffd58a; color: #17122e; }
 
+.sound { display: block; margin: 12px auto 0; padding: 7px 14px; border-radius: 99px; background: #251e2e; color: #fff3df; font-size: 14px; font-weight: 700; }
+button.sound { background: #251e2e; }
+button.sound:hover { background: #45384f; }
+button.sound[aria-pressed=false] { background: #0d0a12; box-shadow: inset 0 0 0 2px #6d6074; }
+@media (pointer: coarse) { .sound { min-height: 42px; } }
+
 /* Everything falls in */
-.wormhole { position: fixed; inset: 0; z-index: 99; overflow: hidden; background: #050308; animation: swallow .8s cubic-bezier(.6, 0, .8, .4) both; }
-.wormhole i { position: absolute; left: var(--x); top: var(--y); width: 260vmax; height: 260vmax; margin: -130vmax; border-radius: 50%; background: radial-gradient(circle, #050308 0 6%, #ffe9bd 6.500%, #ff7a1f99 11%, #7a240a66 24%, #0000 48%), repeating-conic-gradient(#ff7a1f00 0 7deg, #ffb45c55 11deg, #ff7a1f00 15deg 24deg); animation: whirl .85s cubic-bezier(.5, 0, .9, .6) both; }
+.wormhole { position: fixed; inset: 0; z-index: 99; overflow: hidden; background: #050308; animation: swallow 1.2s cubic-bezier(.6, 0, .8, .4) both; }
+.wormhole i { position: absolute; left: var(--x); top: var(--y); width: 260vmax; height: 260vmax; margin: -130vmax; border-radius: 50%; background: radial-gradient(circle, #050308 0 6%, #ffe9bd 6.500%, #ff7a1f99 11%, #7a240a66 24%, #0000 48%), repeating-conic-gradient(#ff7a1f00 0 7deg, #ffb45c55 11deg, #ff7a1f00 15deg 24deg); animation: whirl 1.25s cubic-bezier(.5, 0, .9, .6) both; }
 
 @keyframes hum { 0%, 70%, 100% { transform: none; } 73%, 79%, 85%, 91%, 97% { transform: translate(-1.5px, 1px) rotate(-.7deg); } 76%, 82%, 88%, 94% { transform: translate(1.5px, -1px) rotate(.7deg); } }
 @keyframes hum-on { 0%, 100% { transform: none; } 25% { transform: translate(-1px, .7px) rotate(-.4deg); } 75% { transform: translate(1px, -.7px) rotate(.4deg); } }

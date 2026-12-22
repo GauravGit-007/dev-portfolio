@@ -176,7 +176,7 @@ export function getApp(id: string, open: (id: string) => void): App {
     case '/contact': return { title: 'New message', icon: <Icon name="mail" />, body: <div className="doc"><p>To: <a href={`mailto:${profile.email}`}>{profile.email}</a></p><ContactForm /></div>, size: [560, 600] };
     case 'app:about': return { title: 'About me', icon: <Icon name="person" />, body: <AboutApp />, size: [640, 540] };
     case 'app:terminal': return { title: 'Terminal', icon: <Icon name="terminal" />, body: <TerminalApp open={open} />, size: [680, 400] };
-    case 'app:display': return { title: 'Multiverse', icon: <span className="ico"><BlackHole /></span>, body: <DisplayApp />, size: [560, 430] };
+    case 'app:display': return { title: 'Multiverse', icon: <span className="ico"><BlackHole /></span>, body: <DisplayApp />, size: [560, 480] };
     default: return { title: 'File not found', icon: <Icon name="text" />, body: <div className="doc"><h1>There’s nothing here</h1><p>This page doesn’t exist, or it has moved.</p><p><Link href="/projects">Open Projects</Link></p></div>, size: [420, 240] };
   }
 }

@@ -10,7 +10,7 @@ import { Desktop } from '@/components/desktop/desktop';
 import { MotionStage } from '@/components/motion/stage';
 import { Footer } from '@/components/footer';
 import { RoadScene } from '@/components/road-scene';
-import { Multiverse } from '@/components/multiverse';
+import { Multiverse, Presence } from '@/components/multiverse';
 import { StyleId, styles } from '@/lib/styles';
 
 const display = Dela_Gothic_One({ subsets: ['latin'], weight: '400', variable: '--font-display' });
@@ -43,6 +43,7 @@ export default function RootLayout({ children, params }: { children: React.React
   return (
     <html lang="en" data-style={params.style} className={fonts}>
       <body>
+        <Presence />
         {params.style === 'desktop' ? (
           <>
             <Desktop /> {/* draws every page itself, as windows */}
