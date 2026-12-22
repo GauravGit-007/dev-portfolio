@@ -1,0 +1,63 @@
+/* ---------- Star map: an engraved chart of the night sky ---------- */
+html[data-style=atlas] {
+  --deep: #0d1b52; --field: #16286e; --ivory: #f1eee2; --rose: #ff9d8a;
+  --sun: transparent; --ink: var(--ivory); --shell: var(--field); --sky: var(--field); --red: var(--rose);
+  --display: var(--font-chart), Georgia, serif;
+  --px-dark: var(--ivory); --px-light: transparent; --px-accent: var(--rose);
+  color-scheme: dark;
+}
+[data-style=atlas] body { background: var(--deep); color: var(--ivory); }
+[data-style=atlas] :is(h1, h2, .cart-name, .facts dd, .next .wrap, .medal strong, .nav-name) { font-family: var(--display); font-weight: 700; }
+[data-style=atlas] h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1; }
+[data-style=atlas] h2 { font-size: clamp(31px, 3.6vw, 46px); }
+[data-style=atlas] h3 { font: 700 27px/1.15 var(--display); }
+[data-style=atlas] .nav { background: none; }
+[data-style=atlas] .nav-name { font-size: 26px; }
+[data-style=atlas] .nav nav a:is(:hover, [aria-current]) { border-color: var(--rose); }
+[data-style=atlas] .button { background: var(--ivory); color: var(--deep); box-shadow: none; border-radius: 30px; }
+[data-style=atlas] .button.quiet { background: none; color: var(--ivory); box-shadow: inset 0 0 0 1.5px var(--ivory); }
+.sky-hero.band { padding-top: 12px; overflow: clip; }
+.sky-hero > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.starmap { position: relative; }
+.starmap svg { display: block; width: 100%; touch-action: pan-y; cursor: grab; user-select: none; }
+.starmap svg:active { cursor: grabbing; }
+.rim { fill: var(--field); stroke: var(--ivory); stroke-width: 2; }
+.disc { fill: #0a1544; stroke: var(--ivory); stroke-width: 1.5; }
+.ring { fill: none; stroke: #f1eee238; stroke-width: 1; }
+.tick { stroke: var(--ivory); stroke-width: 1.5; }
+.dust { fill: #f1eee2a0; }
+.join { fill: none; stroke: #f1eee2b0; stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; }
+.star { outline: none; cursor: pointer; }
+.star path { fill: var(--ivory); }
+.star text { fill: var(--ivory); font: 700 24px var(--display); text-anchor: middle; paint-order: stroke; stroke: #0a1544; stroke-width: 7px; }
+.star.on path, .star.on text { fill: var(--rose); }
+.star:focus-visible circle { stroke: var(--rose); stroke-width: 2; }
+.starcard { min-height: 116px; margin-top: 14px; text-align: center; }
+.starcard strong { font: 700 27px var(--display); }
+.starcard p { margin-bottom: 4px; }
+.chart { background: var(--field); }
+.catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(32px, 6vw, 88px); }
+.catalogue ul { margin-top: 14px; }
+.catalogue li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid #f1eee255; }
+.catalogue li a { font-weight: 700; }
+[data-style=atlas] .project-head { background: none; }
+[data-style=atlas] .project-head svg { overflow: visible; padding: 17%; border-radius: 50%; background: #0a1544; box-shadow: 0 0 0 1.5px var(--ivory), 0 0 0 12px var(--field), 0 0 0 13.5px var(--ivory); }
+[data-style=atlas] .night { background: #0a1544; }
+[data-style=atlas] .medal strong { color: var(--rose); }
+[data-style=atlas] .prose pre { background: #0a1544; }
+[data-style=atlas] .credit { background: var(--field); }
+[data-style=atlas] .cart-shell { padding: 0; background: none; box-shadow: none; }
+[data-style=atlas] .cart-grip { display: none; }
+[data-style=atlas] .cart-label { height: 210px; border-radius: 120px 120px 8px 8px; background: #0a1544; border: 1.5px solid var(--ivory); padding-top: 34px; }
+[data-style=atlas] .cart-name { font-size: 23px; line-height: 1; }
+[data-style=atlas] :is(form input, form textarea) { background: #0a1544; border-width: 1.5px; }
+[data-style=atlas] .next { background: var(--field); }
+[data-style=atlas] .footer { background: #0a1544; }
+[data-style=atlas] .mail { color: var(--rose); }
+@media (max-width: 980px) { .sky-hero > .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .catalogue, .catalogue li { grid-template-columns: minmax(0, 1fr); }
+  .star text { display: none; }
+  .star path { transform: scale(1.9); }
+}
+@media (max-width: 720px) { [data-style=atlas] .project-head svg { padding: 24px; margin: 14px; } }

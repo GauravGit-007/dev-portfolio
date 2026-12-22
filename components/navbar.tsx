@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { publicPath } from '@/lib/styles';
 
 const items = [
   { label: 'Projects', href: '/projects' },
@@ -11,7 +12,7 @@ const items = [
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = publicPath(usePathname());
   return (
     <header className="nav">
       <Link href="/" className="nav-name">Gaurav Jha</Link>

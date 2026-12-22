@@ -7,7 +7,7 @@ export function Cartridge({ project }: { project: Project }) {
     <Link href={`/projects/${project.slug}`} className="cart">
       <span className="cart-shell">
         <span className="cart-grip" aria-hidden="true" />
-        <span className="cart-label" style={{ background: project.color }}>
+        <span className="cart-label" style={{ '--c': project.color } as React.CSSProperties}>
           <Sprite name={project.sprite} />
           <span className="cart-name">{project.name}</span>
         </span>

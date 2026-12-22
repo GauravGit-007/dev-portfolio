@@ -21,7 +21,7 @@ export default function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <section className="band project-head" style={{ background: project.color }}>
+      <section className="band project-head" style={{ '--c': project.color } as React.CSSProperties}>
         <div className="wrap">
           <div>
             <p>{project.kind}, {project.year}</p>
@@ -60,7 +60,7 @@ export default function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <Link className="band next" href={`/projects/${next.slug}`} style={{ background: next.color }}>
+      <Link className="band next" href={`/projects/${next.slug}`} style={{ '--c': next.color } as React.CSSProperties}>
         <span className="wrap"><span>Next: {next.name}</span><Sprite name={next.sprite} /></span>
       </Link>
     </>
