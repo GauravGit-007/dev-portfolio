@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Console } from '@/components/console';
+import { Headline } from '@/components/headline';
 import { Sections } from './sections';
 
 export function ConsoleHome() {
@@ -8,10 +9,10 @@ export function ConsoleHome() {
       <section className="band hero">
         <div className="wrap">
           <div className="hero-text">
-            <h1>I build AI that watches, listens and plays.</h1>
+            <Headline />
             <p>
-              I’m Gaurav Jha, an AI/ML engineer in Delhi. I make language models fit on small GPUs, give coding agents eyes and
-              ears, and run game consoles in browser tabs.
+              I’m Gaurav Jha, an AI/ML engineer in Delhi. I work with vision, speech and language models, and turn
+              them into tools people can use.
             </p>
             <div className="actions">
               <Link href="/projects" className="button">See all projects</Link>

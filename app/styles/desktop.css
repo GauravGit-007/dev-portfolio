@@ -51,6 +51,11 @@ html[data-style=desktop] { --ink: #17202e; --red: #1765c9; --line: #c9d3df; --di
 .doc header { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
 .doc header .ico { width: 78px; }
 .doc h1 { font: 600 27px/1.2 var(--display); }
+.doc header strong { font: 600 20px/1.3 var(--display); }
+.doc .turned { animation: fade-line .4s ease-out; }
+@keyframes fade-line { from { opacity: 0; } }
+.doc .line-from { margin: 10px 0 18px; }
+.doc .line-from button { border-width: 1px; border-radius: 5px; }
 .doc h2, .start h2 { margin: 24px 0 8px; font: 600 18px/1.3 var(--display); }
 .doc h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 600; }
 .doc p { margin-bottom: 12px; }
@@ -104,6 +109,14 @@ html[data-style=desktop] { --ink: #17202e; --red: #1765c9; --line: #c9d3df; --di
 @keyframes boot { 0%, 80% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: visible; } }
 @keyframes fill { to { background-size: 100% 100%, auto; } }
 
+/* On a phone no window is open at first, so the headline sits on the wallpaper */
+.widget { display: none; }
+@media (max-width: 720px) and (min-height: 600px) {
+  .os .widget { position: absolute; inset: auto 12px 62px; display: block; padding: 14px 16px 10px; border-radius: 12px; background: #fff; }
+  .os .icons { bottom: 215px; }
+  .widget h1 { font: 600 22px/1.25 var(--display); }
+  .widget .line-from { margin-top: 8px; }
+}
 @media (max-aspect-ratio: 1) { .gate { transform: none; } }
 @media (max-width: 720px), (max-height: 500px) {
   .gate { transform: none; }

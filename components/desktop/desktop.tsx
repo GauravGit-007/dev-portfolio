@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { getProject } from '@/lib/data/projects';
 import { publicPath } from '@/lib/styles';
+import { Headline } from '../headline';
 import { BlackHole } from '../multiverse';
 import { getApp } from './apps';
 import { Folder, Icon, Wallpaper } from './icons';
@@ -129,6 +130,7 @@ export function Desktop() {
         {favourites.map((p) => shortcut(`/projects/${p.slug}`, p.name, <Folder color={p.color} sprite={p.sprite} />))}
       </nav>
 
+      <div className="widget"><Headline /></div>
       <main>
         {wins.map((w) => {
           const app = getApp(w.id, open);

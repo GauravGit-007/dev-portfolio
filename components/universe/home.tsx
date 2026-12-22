@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Clip } from '@/components/clip';
+import { Headline } from '@/components/headline';
 import { archiveProjects, getProject, mainProjects } from '@/lib/data/projects';
 import { education, jobs, profile, toolbox } from '@/lib/data/profile';
 import { Index } from './projects';
@@ -12,9 +13,9 @@ export function UniverseHome() {
     <>
       <section className="u-hero">
         <div className="wrap">
-          <h1>I build AI that watches, listens and plays.</h1>
+          <Headline typing />
           <div>
-            <p>I’m {profile.name}, an {profile.role} in Delhi. I make language models fit on small GPUs, give coding agents eyes and ears, and run game consoles in browser tabs.</p>
+            <p>I’m {profile.name}, an {profile.role} in Delhi. I work with vision, speech and language models, and turn them into tools people can use.</p>
             <div className="actions">
               <Link href="/projects" className="button">See projects</Link>
               <a href="/resume.pdf" className="button quiet">Resume</a>

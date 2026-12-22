@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Headline } from '@/components/headline';
 import { problemCount } from '@/lib/data/notes';
 import { jobs } from '@/lib/data/profile';
 import { projects } from '@/lib/data/projects';
@@ -17,7 +18,7 @@ export function RoadHome() {
       <section className="road-hero" data-scene-fit>
         <div className="wrap">
           <div>
-            <h1>I build AI that watches, listens and plays.</h1>
+            <Headline />
             <p>I’m Gaurav Jha, an AI/ML engineer in Delhi. Pick a place and I’ll drive you there.</p>
           </div>
           <ul className="road-sign">

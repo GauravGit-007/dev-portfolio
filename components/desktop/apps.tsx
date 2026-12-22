@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Clip } from '../clip';
 import { ContactForm } from '../contact-form';
+import { Headline } from '../headline';
 import { BlackHole, Worlds } from '../multiverse';
 import { Problems } from '../notes';
 import { PostBody } from '../post-body';
@@ -85,8 +86,9 @@ const ExperienceApp = () => (
 
 const AboutApp = () => (
   <div className="doc">
-    <header><Icon name="person" /><div><h1>{profile.name}</h1><p>{profile.role}, {profile.place}</p></div></header>
-    <p className="big">I build AI that watches, listens and plays. I make language models fit on small GPUs, give coding agents eyes and ears, and run game consoles in browser tabs.</p>
+    <header><Icon name="person" /><div><strong>{profile.name}</strong><p>{profile.role}, {profile.place}</p></div></header>
+    <Headline />
+    <p>I work with vision, speech and language models, and turn them into tools people can use.</p>
     <p><a href={profile.github}>GitHub</a>, <a href={profile.linkedin}>LinkedIn</a>, <a href={profile.leetcode}>LeetCode</a></p>
     <h2>Installed tools</h2>
     <table><tbody>{toolbox.map((t) => <tr key={t.name}><th scope="row">{t.name}</th><td>{t.items.join(', ')}</td></tr>)}</tbody></table>

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { education, jobs } from '@/lib/data/profile';
 import { archiveProjects, mainProjects } from '@/lib/data/projects';
+import { BigHeadline } from '../headline';
 import { Ball } from './ball';
-import { Eyes } from './eyes';
 import { Scene } from './scenes';
 import { Stretch } from './stretch';
 
@@ -12,15 +12,7 @@ export function MotionHome() {
   return (
     <div className="motion">
       <section className="m-hero">
-        <h1>
-          <span className="sr-only">I build AI that watches, listens and plays.</span>
-          <span aria-hidden="true">
-            <span className="lead-in">I build AI that</span>
-            <span className="act watches">{letters('watches')}<Eyes /></span>
-            <span className="act listens">{letters('listens')}</span>
-            <span className="act plays">{letters('& plays')}</span>
-          </span>
-        </h1>
+        <BigHeadline />
         <p>I’m Gaurav Jha, an AI/ML engineer in Delhi. Scroll, and follow the ball.</p>
       </section>
 
