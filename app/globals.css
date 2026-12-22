@@ -146,7 +146,7 @@ h3 { font-size: 20px; font-weight: 800; line-height: 1.3; }
 .dpad .down::after { rotate: 180deg; translate: 0 3px; }
 .dpad button:hover, .dpad button:active { background: #372e63; }
 .pills { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 116px; }
-.pills button { min-height: 32px; border-radius: 20px; background: var(--shell-dark); color: #fff; font-size: 14px; font-weight: 600; }
+.pills button { position: relative; min-height: 32px; border-radius: 20px; background: var(--shell-dark); color: #fff; font-size: 14px; font-weight: 600; }
 .pills button:hover { background: var(--ink); }
 .btn-a, .btn-b { width: clamp(50px, 11cqw, 74px); aspect-ratio: 1; border-radius: 50%; font-family: var(--display); font-size: 22px; color: #fff; background: var(--red); box-shadow: 0 5px 0 #b3241a; }
 .btn-a { align-self: flex-end; }
@@ -188,6 +188,7 @@ h3 { font-size: 20px; font-weight: 800; line-height: 1.3; }
 
 /* Project */
 .project-head > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 26vw, 320px); gap: 32px; align-items: center; }
+.project-head svg { width: 100%; } /* Safari ignores the column width without this */
 .project-head h1 { margin: 6px 0 14px; }
 .project-body > .clip { margin-bottom: 56px; }
 .prose { max-width: 720px; }
@@ -269,12 +270,6 @@ form [role=status] { min-height: 28px; margin-top: 16px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Design switch, on every page */
-.switch { position: fixed; right: 16px; bottom: 16px; z-index: 40; font-size: 15px; font-weight: 700; }
-.switch summary { list-style: none; cursor: pointer; padding: 11px 16px; border-radius: 10px; background: #fff; color: #17122e; box-shadow: 0 0 0 2px #17122e, 0 5px 0 2px #0003; }
-.switch summary::-webkit-details-marker { display: none; }
-.switch ul { position: absolute; right: 0; bottom: calc(100% + 10px); width: 180px; padding: 6px; border-radius: 10px; background: #fff; color: #17122e; box-shadow: 0 0 0 2px #17122e; }
-.switch a { display: block; padding: 10px 12px; border-radius: 6px; }
-.switch a:hover { background: #ececf2; }
-@media (max-width: 720px) { .switch { right: 10px; bottom: 10px; font-size: 14px; } .switch summary { padding: 9px 12px; } }
-.switch a[aria-current] { background: #17122e; color: #fff; }
+
+/* Fingers need bigger targets than a mouse */
+@media (pointer: coarse) { .clip button { min-height: 42px; } .pills button::after { content: ""; position: absolute; inset: -3px -6px; } .footer .wrap { padding-bottom: 60px; } }

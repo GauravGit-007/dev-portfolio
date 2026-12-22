@@ -36,7 +36,7 @@ export const education = {
   school: 'Sanskriti University, Mathura',
   period: '2021 – 2025',
   award: 'University Silver Medalist',
-  awardNote: 'Graduated second in the entire batch.',
+  awardNote: 'Graduated with the second-highest marks in the entire batch.',
 };
 
 export const toolbox = [

@@ -15,7 +15,10 @@ export function MotionStage() {
   return (
     <>
       <div key={path} className="sweep" aria-hidden="true"><i /><i /><i /></div>
-      <button type="button" className="pause" onClick={() => setPaused((p) => !p)}>{paused ? 'Start motion' : 'Pause motion'}</button>
+      <button type="button" className="pause" onClick={() => setPaused((p) => !p)}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d={paused ? 'M3 1l12 7-12 7z' : 'M2 1h4v14H2zM10 1h4v14h-4z'} /></svg>
+        <span>{paused ? 'Start motion' : 'Pause motion'}</span>
+      </button>
     </>
   );
 }

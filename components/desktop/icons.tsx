@@ -20,7 +20,6 @@ const drawings = {
   pdf: <><path d="M12 3h28l13 13v37H12z" fill="#fff" stroke="#9aa7b8" strokeWidth="1.5" /><path d="M40 3v13h13" fill="#d5dde8" /><path d="M6 27h42v17H6z" fill="#d8352a" /><text x="27" y="40" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">PDF</text></>,
   mail: <><rect x="4" y="10" width="56" height="38" rx="4" fill="#fff" stroke="#2468c8" strokeWidth="2" /><path d="m5 13 27 21 27-21" fill="none" stroke="#2468c8" strokeWidth="3" /></>,
   terminal: <><rect x="4" y="6" width="56" height="44" rx="5" fill="#14181f" /><path d="m13 19 9 8-9 8M27 37h14" fill="none" stroke="#6bf28c" strokeWidth="4" /></>,
-  screen: <><rect x="4" y="5" width="56" height="37" rx="4" fill="#26364d" /><rect x="8" y="9" width="24" height="29" fill="#ffc821" /><rect x="32" y="9" width="24" height="29" fill="#ff5436" /><path d="M24 42h16l3 9H21z" fill="#8797ad" /></>,
   person: <><circle cx="32" cy="28" r="25" fill="#2f7de1" /><circle cx="32" cy="22" r="9" fill="#fff" /><path d="M15 45c3-11 9-14 17-14s14 3 17 14a25 25 0 0 1-34 0" fill="#fff" /></>,
   work: <><path d="M22 14V8h20v6" fill="none" stroke="#6b4423" strokeWidth="4" /><rect x="4" y="14" width="56" height="37" rx="5" fill="#a9713d" /><path d="M4 30h56" stroke="#6b4423" strokeWidth="3" /><rect x="27" y="26" width="10" height="9" fill="#ffcf4a" /></>,
 };

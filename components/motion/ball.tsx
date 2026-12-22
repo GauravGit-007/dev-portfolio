@@ -30,6 +30,7 @@ export function Ball() {
     const draw = () => {
       const x = xAt(y), lean = xAt(y + 6) - x;
       dot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(spin + lean * 4).toFixed(1)})`);
+      dot.removeAttribute('visibility'); // hidden until it knows where to be
       for (const p of pegs) if (y > p.top + 60) p.el.classList.add('hit');
     };
     const step = () => {
@@ -58,7 +59,7 @@ export function Ball() {
       const end = points[points.length - 1][1];
       for (let at = 0; at <= end; at += 14) d += `L${xAt(at).toFixed(1)} ${at}`;
       line.setAttribute('d', d);
-      if (calm) { y = target(); draw(); } else wake();
+      if (calm) { y = target(); draw(); } else { draw(); wake(); }
     };
 
     const watch = new ResizeObserver(measure);
@@ -71,7 +72,7 @@ export function Ball() {
   return (
     <svg ref={svg} className="ball" width="100%" aria-hidden="true">
       <path ref={track} className="track-line" />
-      <g ref={ball}><circle r="23" /><circle r="26.5" className="halo" /><path d="M-23 0a23 23 0 0 1 46 0z" /></g>
+      <g ref={ball} visibility="hidden"><circle r="23" /><circle r="26.5" className="halo" /><path d="M-23 0a23 23 0 0 1 46 0z" /></g>
     </svg>
   );
 }

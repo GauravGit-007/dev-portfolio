@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { getProject } from '@/lib/data/projects';
 import { publicPath } from '@/lib/styles';
+import { BlackHole } from '../multiverse';
 import { getApp } from './apps';
 import { Folder, Icon, Wallpaper } from './icons';
 
@@ -26,9 +27,11 @@ const system = [
   { id: '/blog', label: 'Notes', icon: <Folder color="#8fc7ff" /> },
   { id: '/contact', label: 'Mail', icon: <Icon name="mail" /> },
   { id: 'app:terminal', label: 'Terminal', icon: <Icon name="terminal" /> },
-  { id: 'app:display', label: 'Change design', icon: <Icon name="screen" /> },
+  { id: 'app:display', label: 'Enter the multiverse', icon: <span className="ico"><BlackHole /></span> },
 ];
 
+/** Phones, upright or sideways, show one full-screen window at a time. Matches the query in desktop.css. */
+const onPhone = () => matchMedia('(max-width: 720px), (max-height: 500px)').matches;
 const isPage = (id: string) => id.startsWith('/');
 const make = (id: string, slot: number): Win => ({ id, x: 0, y: 0, slot, small: false, full: false });
 
@@ -70,7 +73,7 @@ export function Desktop() {
     if (first.current) {
       first.current = false;
       // A phone shows one thing at a time, so start with the folders.
-      if (path === '/' && innerWidth <= 720) setWins((all) => all.map((w) => ({ ...w, small: true })));
+      if (path === '/' && onPhone()) setWins((all) => all.map((w) => ({ ...w, small: true })));
       return;
     }
     if (path === '/') setWins((all) => all.map((w) => (isPage(w.id) ? { ...w, small: true } : w)));
@@ -94,7 +97,7 @@ export function Desktop() {
   };
 
   const onDown = (e: React.PointerEvent, w: Win) => {
-    if ((e.target as Element).closest('button') || w.full || innerWidth <= 720) return;
+    if ((e.target as Element).closest('button') || w.full || onPhone()) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { id: w.id, px: e.clientX, py: e.clientY, x: w.x, y: w.y };
   };

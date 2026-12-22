@@ -2,6 +2,7 @@ import '../globals.css';
 import '../styles/road.css';
 import '../styles/desktop.css';
 import '../styles/motion.css';
+import '../styles/multiverse.css';
 import type { Metadata } from 'next';
 import { Archivo, Dela_Gothic_One, Figtree, IBM_Plex_Mono, IBM_Plex_Sans, Overpass, Silkscreen } from 'next/font/google';
 import { Navbar } from '@/components/navbar';
@@ -9,7 +10,7 @@ import { Desktop } from '@/components/desktop/desktop';
 import { MotionStage } from '@/components/motion/stage';
 import { Footer } from '@/components/footer';
 import { RoadScene } from '@/components/road-scene';
-import { StyleSwitch } from '@/components/style-switch';
+import { Multiverse } from '@/components/multiverse';
 import { StyleId, styles } from '@/lib/styles';
 
 const display = Dela_Gothic_One({ subsets: ['latin'], weight: '400', variable: '--font-display' });
@@ -54,7 +55,7 @@ export default function RootLayout({ children, params }: { children: React.React
             {params.style === 'motion' && <MotionStage />}
             <main>{children}</main>
             <Footer />
-            <StyleSwitch current={params.style} />
+            <Multiverse current={params.style} />
           </>
         )}
       </body>

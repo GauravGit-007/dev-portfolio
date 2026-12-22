@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Clip } from '../clip';
 import { ContactForm } from '../contact-form';
+import { BlackHole, Worlds } from '../multiverse';
 import { PostBody } from '../post-body';
 import { posts } from '@/lib/data/posts';
 import { education, jobs, profile, toolbox } from '@/lib/data/profile';
@@ -98,11 +99,9 @@ const NotesApp = () => (
 
 const DisplayApp = () => (
   <div className="doc">
-    <h1>Choose a design</h1>
-    <p>This site comes in {styles.length} designs. You get a random one on each visit.</p>
-    <div className="themes">
-      {styles.map((s) => <a key={s.id} href={`/?style=${s.id}`} className={`theme t-${s.id}`} aria-current={s.id === 'desktop' ? 'true' : undefined}><i />{s.name}</a>)}
-    </div>
+    <h1>Enter the multiverse</h1>
+    <p>Change the portfolio’s design. There are {styles.length}, and each visit starts in a random one.</p>
+    <Worlds current="desktop" />
   </div>
 );
 
@@ -177,7 +176,7 @@ export function getApp(id: string, open: (id: string) => void): App {
     case '/contact': return { title: 'New message', icon: <Icon name="mail" />, body: <div className="doc"><p>To: <a href={`mailto:${profile.email}`}>{profile.email}</a></p><ContactForm /></div>, size: [560, 600] };
     case 'app:about': return { title: 'About me', icon: <Icon name="person" />, body: <AboutApp />, size: [640, 540] };
     case 'app:terminal': return { title: 'Terminal', icon: <Icon name="terminal" />, body: <TerminalApp open={open} />, size: [680, 400] };
-    case 'app:display': return { title: 'Display', icon: <Icon name="screen" />, body: <DisplayApp />, size: [560, 430] };
+    case 'app:display': return { title: 'Multiverse', icon: <span className="ico"><BlackHole /></span>, body: <DisplayApp />, size: [560, 430] };
     default: return { title: 'File not found', icon: <Icon name="text" />, body: <div className="doc"><h1>There’s nothing here</h1><p>This page doesn’t exist, or it has moved.</p><p><Link href="/projects">Open Projects</Link></p></div>, size: [420, 240] };
   }
 }
