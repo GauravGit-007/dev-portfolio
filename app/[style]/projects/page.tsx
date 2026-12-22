@@ -1,4 +1,5 @@
 import { MotionProjects } from '@/components/motion/projects';
+import { UniverseProjects } from '@/components/universe/projects';
 import { Cartridge } from '@/components/cartridge';
 import { archiveProjects, mainProjects } from '@/lib/data/projects';
 import { StyleId } from '@/lib/styles';
@@ -9,6 +10,7 @@ export const metadata = {
 };
 
 const headings: Record<StyleId, string> = {
+  home: 'Projects',
   console: 'Pick a cartridge',
   road: 'Pick a stop',
   desktop: 'Projects',
@@ -18,6 +20,7 @@ const headings: Record<StyleId, string> = {
 export default function ProjectsPage({ params }: { params: { style: StyleId } }) {
   if (params.style === 'desktop') return null; // shown as a window instead
   if (params.style === 'motion') return <MotionProjects />;
+  if (params.style === 'home') return <UniverseProjects />;
 
   return (
     <>

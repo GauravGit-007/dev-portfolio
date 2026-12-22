@@ -1,21 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import * as sound from '@/lib/sound';
-import { publicPath, StyleId, styles } from '@/lib/styles';
+import { blackHole, FALL } from '@/lib/black-hole';
+import { publicPath, StyleId, waysOut } from '@/lib/styles';
 
-/** A black hole with matter flowing around it. */
+type Way = ReturnType<typeof waysOut>[number];
+
+/** The black hole on the button: a still from the real one in lib/black-hole.ts. */
 export const BlackHole = () => (
-  <svg className="hole" viewBox="0 0 64 54" aria-hidden="true">
-    <circle className="ripple" cx="32" cy="27" r="17" />
-    <circle cx="32" cy="27" r="18" fill="#ff7a1f" /><circle cx="32" cy="27" r="16.500" fill="#ffd58a" /><circle cx="32" cy="27" r="14.500" fill="#050308" />
-    <g transform="rotate(-16 32 27)">
-      <path className="disk" d="M17.500 24.500C8 25 3 26.500 3 28.500 3 32 16 35 32 35s29-3 29-6.500c0-2-5-3.500-14.500-4" />
-      <path className="flow" d="M17.500 24.500C8 25 3 26.500 3 28.500 3 32 16 35 32 35s29-3 29-6.500c0-2-5-3.500-14.500-4" />
-    </g>
-  </svg>
+  <span className="hole" aria-hidden="true">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/black-hole.webp" alt="" width="192" height="192" draggable={false} />
+  </span>
 );
 
 /** Is this the button, or the icon on the desktop design? */
@@ -79,44 +77,87 @@ export function Presence() {
   return null;
 }
 
-/** The four designs. Picking one pulls the page into the hole, then loads the new design. */
-export function Worlds({ current }: { current: StyleId }) {
-  const path = publicPath(usePathname());
-  const [hole, setHole] = useState<{ x: number; y: number } | null>(null);
+/** The page tumbles into the hole, the camera dives after it, and the new design loads at the far end. */
+function fall(href: string, way: Way) {
+  const root = document.documentElement, body = document.body;
+  const space = blackHole();
+  // Only the part of the page on screen falls in
+  const top = -body.getBoundingClientRect().top;
+  body.style.setProperty('--top', `${top}px`);
+  body.style.setProperty('--end', `${Math.max(0, body.offsetHeight - top - innerHeight)}px`);
+  body.style.setProperty('--middle', `${top + innerHeight / 2}px`);
+  root.style.setProperty('--glow', way.glow);
+  root.classList.add('falling');
+  if (space) root.append(space.canvas);
 
+  let frame = 0, gone = false;
+  const start = performance.now();
+  const hold = (e: Event) => e.preventDefault();
+  const land = () => {
+    if (gone) return;
+    gone = true;
+    location.assign(href);
+  };
+  const skip = () => { if (performance.now() - start > 400) land(); };
+  const step = () => {
+    const seconds = (performance.now() - start) / 1000;
+    if (space?.draw(Math.min(seconds, FALL), way.glow, way.tunnel)) root.classList.add('seen');
+    if (seconds >= FALL) land();
+    frame = requestAnimationFrame(step);
+  };
+  const timer = setTimeout(land, FALL * 1000 + 400); // in case frames stop coming
+  addEventListener('wheel', hold, { passive: false });
+  addEventListener('touchmove', hold, { passive: false });
+  addEventListener('pointerdown', skip);
+  addEventListener('keydown', skip);
+  step();
+
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    removeEventListener('wheel', hold);
+    removeEventListener('touchmove', hold);
+    removeEventListener('pointerdown', skip);
+    removeEventListener('keydown', skip);
+    root.classList.remove('falling', 'seen');
+    space?.canvas.remove();
+  };
+}
+
+/** The ways out of this design. On a jump, the page falls into the black hole first. */
+export function Worlds({ current, ready = true }: { current: StyleId; ready?: boolean }) {
+  const path = publicPath(usePathname());
+  const undo = useRef<(() => void) | null>(null);
   const [on, setOn] = useState(true);
 
   useEffect(() => {
     setOn(sound.soundOn());
-    // The back button can bring this page back exactly as it was left: covered.
-    const back = (e: PageTransitionEvent) => { if (e.persisted) setHole(null); };
+    // The back button can bring this page back exactly as it was left: fallen in.
+    const back = (e: PageTransitionEvent) => { if (e.persisted) { undo.current?.(); undo.current = null; } };
     addEventListener('pageshow', back);
     return () => removeEventListener('pageshow', back);
   }, []);
 
-  const enter = (e: React.MouseEvent<HTMLAnchorElement>, id: StyleId) => {
+  // Get the black hole ready while the visitor is still choosing
+  useEffect(() => { if (ready && !matchMedia('(prefers-reduced-motion: reduce)').matches) blackHole(); }, [ready]);
+
+  const enter = (e: React.MouseEvent<HTMLAnchorElement>, way: Way) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-paused')) return;
     e.preventDefault();
-    if (hole) return;
-    const { href } = e.currentTarget;
-    const r = e.currentTarget.getBoundingClientRect();
-    setHole({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-    sound.enter(id);
-    setTimeout(() => location.assign(href), 1250);
+    if (undo.current) return;
+    sound.enter(way.id);
+    undo.current = fall(e.currentTarget.href, way);
   };
 
   return (
     <>
       <ul className="worlds">
-        {styles.map((s) => (
-          <li key={s.id}>
-            <a href={`${path}?style=${s.id}`} className={`world t-${s.id}`} aria-current={s.id === current ? 'true' : undefined} onClick={(e) => enter(e, s.id)}><i />{s.name}</a>
-          </li>
+        {waysOut(current).map((s) => (
+          <li key={s.id}><a href={`${path}?style=${s.id}`} className={`world t-${s.id}`} onClick={(e) => enter(e, s)}><i />{s.name}</a></li>
         ))}
       </ul>
       <button type="button" className="sound" aria-pressed={on} onClick={() => { sound.setSound(!on); setOn(!on); if (!on) sound.open(); }}>{on ? 'Sound is on' : 'Sound is off'}</button>
-      {hole && createPortal(<div className="wormhole" style={{ '--x': `${hole.x}px`, '--y': `${hole.y}px` } as React.CSSProperties} aria-hidden="true"><i /></div>, document.body)}
     </>
   );
 }
@@ -124,6 +165,7 @@ export function Worlds({ current }: { current: StyleId }) {
 /** The button in the corner of every page. */
 export function Multiverse({ current }: { current: StyleId }) {
   const box = useRef<HTMLDetailsElement>(null);
+  const [opened, setOpened] = useState(false);
 
   useEffect(() => {
     const el = box.current!;
@@ -139,11 +181,11 @@ export function Multiverse({ current }: { current: StyleId }) {
   }, []);
 
   return (
-    <details className="switch" ref={box} onToggle={(e) => { if (e.currentTarget.open) sound.open(); }}>
+    <details className="switch" ref={box} onToggle={(e) => { if (e.currentTarget.open) { sound.open(); setOpened(true); } }}>
       <summary><BlackHole />Enter the multiverse</summary>
       <div className="portal">
         <p>Change the portfolio’s design</p>
-        <Worlds current={current} />
+        <Worlds current={current} ready={opened} />
       </div>
     </details>
   );

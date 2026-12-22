@@ -1,3 +1,4 @@
+import { FALL } from './black-hole';
 import type { StyleId } from './styles';
 
 /**
@@ -93,8 +94,10 @@ export function near(amount: number) {
 
 type Note = { type?: OscillatorType; from: number; to?: number; at?: number; length: number; level: number; echo?: boolean };
 
+let later = 0; // moves every note back, for sounds that arrive at the end of the fall
+
 function play({ type = 'sine', from, to = from, at = 0, length, level, echo }: Note) {
-  const c = ctx!, start = c.currentTime + at;
+  const c = ctx!, start = c.currentTime + at + later;
   const o = c.createOscillator(), g = c.createGain();
   o.type = type;
   o.frequency.setValueAtTime(from, start);
@@ -117,6 +120,11 @@ export function open() {
 }
 
 const arrivals: Record<StyleId, () => void> = {
+  // Two warm notes settling into a chord: you're back
+  home: () => [[196, 0], [247, 0.12], [294, 0.24], [392, 0.5]].forEach(([hz, at]) => {
+    play({ from: hz, at, length: 1.3, level: 0.3, echo: true });
+    play({ type: 'triangle', from: hz, at, length: 0.8, level: 0.1, echo: true });
+  }),
   // A run of game console blips
   console: () => [262, 330, 392, 523, 659, 784, 1047].forEach((hz, i) => play({ type: 'square', from: hz, at: 0.3 + i * 0.075, length: i === 6 ? 0.4 : 0.09, level: 0.13, echo: true })),
   // An engine pulling away through the gears, then two beeps of the horn
@@ -139,7 +147,7 @@ const arrivals: Record<StyleId, () => void> = {
 /** Falling through the hole into another design. Lasts about as long as the wormhole on screen. */
 export function enter(to: StyleId) {
   if (!soundOn()) return;
-  buzz([15, 70, 20, 55, 30, 40, 45, 25, 70, 15, 260]);
+  buzz([15, 130, 20, 110, 25, 95, 30, 80, 38, 65, 46, 50, 56, 38, 70, 26, 90, 15, 420]);
   const c = wake();
   if (!c) return;
   const start = c.currentTime;
@@ -148,15 +156,21 @@ export function enter(to: StyleId) {
   rush.buffer = noise;
   band.type = 'bandpass';
   band.Q.value = 1.4;
-  band.frequency.setValueAtTime(140, start);
-  band.frequency.exponentialRampToValueAtTime(2600, start + 0.85);
-  band.frequency.exponentialRampToValueAtTime(300, start + 1.25);
+  band.frequency.setValueAtTime(110, start);
+  band.frequency.exponentialRampToValueAtTime(700, start + 1.45);
+  band.frequency.exponentialRampToValueAtTime(3400, start + 2.2);
+  band.frequency.exponentialRampToValueAtTime(400, start + FALL);
   g.gain.setValueAtTime(0.0001, start);
-  g.gain.exponentialRampToValueAtTime(0.9, start + 0.7);
-  g.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
+  g.gain.exponentialRampToValueAtTime(0.5, start + 1.3);
+  g.gain.exponentialRampToValueAtTime(0.95, start + 2.1);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + FALL);
   rush.connect(band).connect(g).connect(out);
   g.connect(space);
-  rush.start(start); rush.stop(start + 1.35);
-  play({ from: 190, to: 34, length: 1.1, level: 0.8 });
+  rush.start(start); rush.stop(start + FALL + 0.05);
+  play({ from: 170, to: 30, length: 1.6, level: 0.85 }); // the drop
+  play({ type: 'triangle', from: 85, to: 24, length: 1.6, level: 0.4 });
+  play({ from: 120, to: 28, at: 1.5, length: 0.7, level: 1, echo: true }); // crossing the edge
+  later = 1.45;
   arrivals[to]();
+  later = 0;
 }

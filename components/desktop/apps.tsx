@@ -9,7 +9,6 @@ import { PostBody } from '../post-body';
 import { posts } from '@/lib/data/posts';
 import { education, jobs, profile, toolbox } from '@/lib/data/profile';
 import { archiveProjects, getProject, mainProjects, projects } from '@/lib/data/projects';
-import { styles } from '@/lib/styles';
 import { formatDate } from '@/lib/utils';
 import { Folder, Icon } from './icons';
 
@@ -100,7 +99,7 @@ const NotesApp = () => (
 const DisplayApp = () => (
   <div className="doc">
     <h1>Enter the multiverse</h1>
-    <p>Change the portfolio’s design. There are {styles.length}, and each visit starts in a random one.</p>
+    <p>Change the portfolio’s design, or go back to where you started.</p>
     <Worlds current="desktop" />
   </div>
 );

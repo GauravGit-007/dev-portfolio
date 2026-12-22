@@ -2,9 +2,10 @@ import '../globals.css';
 import '../styles/road.css';
 import '../styles/desktop.css';
 import '../styles/motion.css';
+import '../styles/universe.css';
 import '../styles/multiverse.css';
 import type { Metadata } from 'next';
-import { Archivo, Dela_Gothic_One, Figtree, IBM_Plex_Mono, IBM_Plex_Sans, Overpass, Silkscreen } from 'next/font/google';
+import { Archivo, Dela_Gothic_One, Figtree, IBM_Plex_Mono, IBM_Plex_Sans, Overpass, Schibsted_Grotesk, Silkscreen } from 'next/font/google';
 import { Navbar } from '@/components/navbar';
 import { Desktop } from '@/components/desktop/desktop';
 import { MotionStage } from '@/components/motion/stage';
@@ -13,15 +14,16 @@ import { RoadScene } from '@/components/road-scene';
 import { Multiverse, Presence } from '@/components/multiverse';
 import { StyleId, styles } from '@/lib/styles';
 
-const display = Dela_Gothic_One({ subsets: ['latin'], weight: '400', variable: '--font-display' });
-const body = Figtree({ subsets: ['latin'], variable: '--font-body' });
-const pixel = Silkscreen({ subsets: ['latin'], weight: '400', variable: '--font-pixel' });
+const home = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-home' });
 // Fonts for the other designs: the browser fetches them only when a page uses them.
+const display = Dela_Gothic_One({ subsets: ['latin'], weight: '400', variable: '--font-display', preload: false });
+const body = Figtree({ subsets: ['latin'], variable: '--font-body', preload: false });
+const pixel = Silkscreen({ subsets: ['latin'], weight: '400', variable: '--font-pixel', preload: false });
 const road = Overpass({ subsets: ['latin'], variable: '--font-road', preload: false });
 const stretch = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-stretch', preload: false });
 const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-plex', preload: false });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: '400', variable: '--font-mono', preload: false });
-const fonts = [display, body, pixel, road, stretch, plex, mono].map((f) => f.variable).join(' ');
+const fonts = [home, display, body, pixel, road, stretch, plex, mono].map((f) => f.variable).join(' ');
 
 const title = 'Gaurav Jha, AI/ML engineer';
 const description = 'I build AI tools that watch, listen and play: a stream clipper, eyes and ears for Claude Code, an LLM cache compressor and more.';
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://dev-portfolio-mu-taupe.vercel.app'),
   title: { default: title, template: '%s | Gaurav Jha' },
   description,
-  themeColor: '#ffc821',
+  themeColor: '#f4f5f7',
   openGraph: { title, description, type: 'website', url: '/', images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
 };

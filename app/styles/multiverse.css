@@ -1,6 +1,6 @@
 /* "Enter the multiverse": the design switch, on every page */
 .switch { position: fixed; right: 16px; bottom: 16px; z-index: 45; font-size: 15px; font-weight: 700; }
-.switch summary { display: flex; align-items: center; gap: 9px; list-style: none; cursor: pointer; padding: 7px 17px 7px 9px; border-radius: 99px; background: #0d0a12; color: #fff3df; box-shadow: 0 0 0 2px #fff3df, 0 6px 18px #0006; animation: hum 3.6s linear infinite; }
+.switch summary { display: flex; align-items: center; gap: 9px; list-style: none; cursor: pointer; padding: 7px 17px 7px 9px; border-radius: 99px; background: #000; color: #fff3df; box-shadow: 0 0 0 1.5px #ffb45c88, 0 6px 22px #0007; animation: hum 3.6s linear infinite; }
 .switch summary::-webkit-details-marker { display: none; }
 .switch summary:hover { animation: hum-on .22s linear infinite; }
 .switch[open] summary { animation: none; }
@@ -8,23 +8,21 @@
 .switch summary:active { animation: hum-on .12s linear infinite; }
 .switch .hole { transition: scale .5s cubic-bezier(.2, 1.4, .4, 1); }
 .switch summary:is(:hover, :active) .hole { scale: 1.22; }
-.switch summary:active .flow { animation-duration: .3s; }
 .switch summary:focus-visible { outline: 3px solid #ff7a1f; outline-offset: 4px; }
 .switch .hole { width: 42px; }
-.portal { position: absolute; right: 0; bottom: calc(100% + 14px); width: min(340px, 100vw - 20px); padding: 16px; border-radius: 18px; background: #0d0a12; color: #fff3df; box-shadow: 0 0 0 2px #fff3df, 0 12px 40px #0007; transform-origin: calc(100% - 180px) calc(100% + 34px); animation: emerge .45s cubic-bezier(.2, 1.2, .4, 1); }
+.portal { position: absolute; right: 0; bottom: calc(100% + 14px); width: min(340px, 100vw - 20px); padding: 16px; border-radius: 18px; background: #0d0a12; color: #fff3df; box-shadow: 0 0 0 1.5px #ffb45c66, 0 14px 50px #0008; transform-origin: calc(100% - 180px) calc(100% + 34px); animation: emerge .45s cubic-bezier(.2, 1.2, .4, 1); }
 .portal p { margin: 0 0 12px; font-size: 17px; line-height: 1.3; }
 
-.hole { display: block; flex: none; overflow: visible; }
-.hole .disk { fill: none; stroke: #ff7a1f; stroke-width: 5; stroke-linecap: round; }
-.hole .flow { fill: none; stroke: #ffe9bd; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 9 5 3 7; animation: flow .9s linear infinite; }
-.hole .ripple { fill: none; stroke: #ffb45c; stroke-width: 1.5; transform-origin: 32px 27px; animation: ripple 1.8s linear infinite; }
+.hole { position: relative; display: block; flex: none; aspect-ratio: 1; }
+.hole img { display: block; width: 100%; height: 100%; border-radius: 50%; animation: drift-in 9s ease-in-out infinite alternate; }
+.hole::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 12px 1px #ff8a2b88; animation: breathe-glow 2.6s ease-in-out infinite; }
 
 .worlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .worlds li { margin: 0; padding: 0; }
 .worlds a.world { display: block; padding: 6px 6px 8px; border-radius: 12px; background: #251e2e; color: #fff3df; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
+.t-home i { background: radial-gradient(circle at 76% 24%, #fff 1px, #0000 1.5px), radial-gradient(circle at 22% 30%, #fff 1px, #0000 1.5px), radial-gradient(circle at 48% 16%, #ffffffaa .8px, #0000 1.3px), radial-gradient(circle at 50% 190%, #1c4f8f 0 58%, #8fd0ff 62%, #dff2ff 63.5%, #4f9be04d 66%, #0000 76%), #050912; }
 .world i { display: block; height: 64px; margin-bottom: 7px; border-radius: 8px; }
 .worlds a.world:hover { background: #45384f; }
-.worlds a.world[aria-current] { background: #ffd58a; color: #17122e; }
 
 .sound { display: block; margin: 12px auto 0; padding: 7px 14px; border-radius: 99px; background: #251e2e; color: #fff3df; font-size: 14px; font-weight: 700; }
 button.sound { background: #251e2e; }
@@ -32,25 +30,34 @@ button.sound:hover { background: #45384f; }
 button.sound[aria-pressed=false] { background: #0d0a12; box-shadow: inset 0 0 0 2px #6d6074; }
 @media (pointer: coarse) { .sound { min-height: 42px; } }
 
-/* Everything falls in */
-.wormhole { position: fixed; inset: 0; z-index: 99; overflow: hidden; background: #050308; animation: swallow 1.2s cubic-bezier(.6, 0, .8, .4) both; }
-.wormhole i { position: absolute; left: var(--x); top: var(--y); width: 260vmax; height: 260vmax; margin: -130vmax; border-radius: 50%; background: radial-gradient(circle, #050308 0 6%, #ffe9bd 6.500%, #ff7a1f99 11%, #7a240a66 24%, #0000 48%), repeating-conic-gradient(#ff7a1f00 0 7deg, #ffb45c55 11deg, #ff7a1f00 15deg 24deg); animation: whirl 1.25s cubic-bezier(.5, 0, .9, .6) both; }
+/* The fall. The black hole itself is drawn in lib/black-hole.ts, behind the page. */
+.space { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity .15s; }
+.seen .space { opacity: 1; }
+html.falling { background: radial-gradient(circle at 50% 50%, #000 0 7%, #ff9a3c 7.5%, #6b2408 13%, #050308 34%) #050308; cursor: none; }
+.falling body { min-height: 100vh; pointer-events: none; transform-origin: 50% var(--middle); clip-path: inset(var(--top) 0 var(--end) round 28px); animation: tumble 1.15s cubic-bezier(.55, 0, .75, .5) both; will-change: transform; }
+.falling :is(.switch, .pause, .sweep) { display: none; }
+@keyframes tumble {
+  from { transform: perspective(1200px) translateZ(0) rotateX(0) rotateZ(0); filter: brightness(1); }
+  30% { transform: perspective(1200px) translateZ(-500px) rotateX(16deg) rotateZ(-5deg); }
+  92% { opacity: 1; }
+  to { transform: perspective(1200px) translateZ(-60000px) rotateX(64deg) rotateZ(-200deg); filter: brightness(2.2); opacity: 0; }
+}
 
 @keyframes hum { 0%, 70%, 100% { transform: none; } 73%, 79%, 85%, 91%, 97% { transform: translate(-1.5px, 1px) rotate(-.7deg); } 76%, 82%, 88%, 94% { transform: translate(1.5px, -1px) rotate(.7deg); } }
 @keyframes hum-on { 0%, 100% { transform: none; } 25% { transform: translate(-1px, .7px) rotate(-.4deg); } 75% { transform: translate(1px, -.7px) rotate(.4deg); } }
-@keyframes flow { to { stroke-dashoffset: -24; } }
-@keyframes ripple { from { transform: scale(1.9); opacity: 0; } 60% { opacity: .9; } to { transform: scale(1); opacity: 0; } }
+@keyframes drift-in { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes breathe-glow { 50% { opacity: .35; } }
 @keyframes emerge { from { transform: scale(0) rotate(35deg); } }
-@keyframes swallow { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
-@keyframes whirl { from { transform: rotate(0) scale(.25); } to { transform: rotate(300deg) scale(1.3); } }
 
-/* The new design opens out of the dark. Browsers without this just load the page. */
+/* You come out of the light and the new design settles into place. Browsers without this just load the page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: arrive .7s cubic-bezier(.3, 0, .2, 1) both; mix-blend-mode: normal; }
+  ::view-transition { background: var(--glow, #f4f5f7); }
+  ::view-transition-old(root) { animation: pass .7s cubic-bezier(.3, 0, .3, 1) both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: arrive .95s cubic-bezier(.15, .8, .2, 1) both; mix-blend-mode: normal; }
 }
-@keyframes arrive { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes pass { to { opacity: 0; transform: scale(1.5); } }
+@keyframes arrive { from { opacity: 0; transform: scale(.82); filter: brightness(1.5) blur(6px); } }
 
 @media (max-width: 720px) {
   .switch { right: 10px; bottom: 10px; font-size: 14px; }

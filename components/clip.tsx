@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Media } from '@/lib/types';
 
-export function Clip({ media }: { media: Media }) {
+export function Clip({ media, bare }: { media: Media; bare?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -28,12 +28,14 @@ export function Clip({ media }: { media: Media }) {
     else video.pause();
   };
 
+  const button = <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>;
+
   if (!media.src.endsWith('.mp4')) {
     return (
       <figure className="clip">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={media.src} alt={media.alt} />
-        <figcaption>{media.caption}</figcaption>
+        {!bare && <figcaption>{media.caption}</figcaption>}
       </figure>
     );
   }
@@ -42,10 +44,7 @@ export function Clip({ media }: { media: Media }) {
     <figure className="clip">
       <video ref={ref} src={media.src} poster={media.poster} aria-label={media.alt} muted loop playsInline preload="none"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      <figcaption>
-        <span>{media.caption}</span>
-        <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
-      </figcaption>
+      {bare ? button : <figcaption><span>{media.caption}</span>{button}</figcaption>}
     </figure>
   );
 }
