@@ -142,7 +142,7 @@ button.pause { position: fixed; right: 16px; bottom: 74px; z-index: 40; padding:
 /* Slides in while scrolling, where the browser can. Everywhere else it is simply there. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .m-how li, [data-style=motion] :is(.job, .post-row, .tools > div) { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .m-how li, [data-style=motion] :is(.job, .log-row h2, .problem h2, .tools > div) { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
     .m-how li:nth-child(even) { animation-name: slide-back; }
   }
 }

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { MotionProject } from '@/components/motion/project';
 import { Clip } from '@/components/clip';
 import { Sprite } from '@/components/sprite';
+import { NotesLink } from '@/components/notes';
 import { getProject, projects } from '@/lib/data/projects';
 import { StyleId } from '@/lib/styles';
 
@@ -48,6 +49,7 @@ export default function ProjectPage({ params }: Props) {
               <p className="lead">{project.summary}</p>
               <h2>How it works</h2>
               <ul>{project.how.map((h) => <li key={h}>{h}</li>)}</ul>
+              <NotesLink slug={project.slug} />
               {project.credit && <p className="credit">{project.credit}</p>}
             </div>
             <aside>

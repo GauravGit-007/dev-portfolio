@@ -65,6 +65,12 @@ html[data-style=desktop] { --ink: #17202e; --red: #1765c9; --line: #c9d3df; --di
 .doc .clip { margin: 18px 0; }
 .doc .clip :is(img, video) { border-radius: 4px; }
 .note { font-family: var(--font-mono), Consolas, monospace; font-size: 15px; }
+.files.list > p { justify-self: start; padding: 2px 10px 8px; }
+.doc .problem { display: block; margin: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.doc .problem h2 { margin: 0 0 4px; font-size: 19px; }
+.doc .problem > div p { font-size: 14px; }
+@media (min-width: 561px) { .doc .problem dl > div { grid-template-columns: 84px minmax(0, 1fr); } }
+.doc .problem dl > div + div { margin-top: 8px; }
 .note pre { overflow-x: auto; margin: 14px 0; padding: 12px; background: #eef2f7; }
 .award { margin-top: 14px; padding: 16px 18px; border-left: 6px solid #a9b4c2; background: #eef2f7; }
 .award strong { font-size: 20px; font-weight: 600; }

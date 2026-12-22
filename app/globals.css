@@ -219,10 +219,32 @@ aside > h2:first-child { margin-top: 0; }
 .job h2 { font-size: 26px; margin-bottom: 10px; }
 .medal strong { font: 400 clamp(30px, 3.6vw, 46px)/1.1 var(--display); color: var(--sun); }
 .medal p { margin-top: 14px; font-size: 19px; }
-.post-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 32px; padding: 26px 0; border-bottom: 2px solid var(--ink); }
-.post-row h2 { font-size: 24px; margin-bottom: 8px; }
-.post-row h2 a { text-decoration: none; }
-.post-row h2 a:hover { text-decoration: underline; }
+.page-head p { max-width: 62ch; }
+
+/* Notes: every problem, project by project */
+.log-kinds { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 28px; }
+.log-kinds button { min-height: 44px; font-weight: 600; border-bottom: 3px solid transparent; }
+.log-kinds button:is(:hover, [aria-pressed=true]) { border-color: currentColor; }
+.log-kinds span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.log-row, .problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px clamp(28px, 5vw, 72px); padding: 34px 0; border-top: 2px solid var(--ink); }
+.log-row h2, .problem h2 { font-size: 23px; line-height: 1.25; margin-bottom: 8px; }
+.log-row h2 a { text-decoration: none; }
+.log-row h2 a:hover, .log-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.log-link { display: block; padding: 7px 0; font-size: 18px; line-height: 1.4; }
+.log-row ul { margin-top: -5px; }
+@media (min-width: 1000px) { .log-row ul { columns: 2; column-gap: 40px; } .log-row li { break-inside: avoid; } }
+.log-end { padding-top: 28px; border-top: 2px solid var(--ink); max-width: none; }
+.problem { scroll-margin-top: 20px; }
+.problem > div p { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 16px; }
+.problem > div p, .log-links { align-items: center; }
+:is(.problem > div p, .log-links) a { display: inline-flex; align-items: center; min-height: 36px; overflow-wrap: anywhere; }
+.problem dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 20px; }
+.problem dl > div + div { margin-top: 14px; }
+.problem dt { font-weight: 700; }
+.problem dd { max-width: 62ch; }
+.problem:target h2 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.log-links { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 28px; }
+.problem + .log-links { padding: 28px 0 0; border-top: 2px solid var(--ink); }
 
 form label { display: block; margin-bottom: 6px; font-weight: 700; }
 form input, form textarea { display: block; width: 100%; margin-bottom: 20px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-size: 17px; }
@@ -242,7 +264,7 @@ form [role=status] { min-height: 28px; margin-top: 16px; }
   .console { max-width: 680px; }
 }
 @media (max-width: 720px) {
-  .split, .family article, .job, .post-row, .footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .split, .family article, .job, .log-row, .problem, .footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .find { grid-template-columns: minmax(0, 1fr) 40px; }
   .find span { grid-column: 1 / -1; }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
@@ -252,6 +274,9 @@ form [role=status] { min-height: 28px; margin-top: 16px; }
   .cart-name { font-size: 15px; }
   .project-head > .wrap { grid-template-columns: minmax(0, 1fr); }
   .project-head svg { width: 130px; order: -1; }
+}
+@media (max-width: 560px) {
+  .problem dl > div, .doc .problem dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 /* Phone: the console turns upright, screen on top. */
 @media (max-width: 560px) {

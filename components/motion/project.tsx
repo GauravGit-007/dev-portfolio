@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { projects } from '@/lib/data/projects';
 import { Project } from '@/lib/types';
 import { Clip } from '../clip';
+import { NotesLink } from '../notes';
 import { hasScene, Scene } from './scenes';
 import { Stretch } from './stretch';
 
@@ -33,6 +34,7 @@ export function MotionProject({ project }: { project: Project }) {
         <ol>{project.how.map((h) => <li key={h}>{h}</li>)}</ol>
         {project.media && <Clip media={project.media} />}
         <p><b>Built with</b> {project.stack.join(', ')}</p>
+        <NotesLink slug={project.slug} />
         {project.credit && <p>{project.credit}</p>}
       </section>
       <Link href={`/projects/${next.slug}`} className="m-next"><span>Next</span><Stretch text={next.name} /></Link>

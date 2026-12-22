@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { posts } from '@/lib/data/posts';
+import { problemCount } from '@/lib/data/notes';
 import { jobs } from '@/lib/data/profile';
 import { projects } from '@/lib/data/projects';
 import { Sections } from './sections';
@@ -7,7 +7,7 @@ import { Sections } from './sections';
 const signs = [
   { href: '/projects', label: 'Projects', count: projects.length },
   { href: '/experience', label: 'Experience', count: jobs.length },
-  { href: '/blog', label: 'Notes', count: posts.length },
+  { href: '/blog', label: 'Notes', count: problemCount },
   { href: '/contact', label: 'Contact' },
 ];
 

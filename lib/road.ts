@@ -1,3 +1,4 @@
+import { notes } from './data/notes';
 import { posts } from './data/posts';
 import { projects } from './data/projects';
 
@@ -17,6 +18,7 @@ export const stops: Stop[] = (() => {
     ...projects.map((p) => at(`/projects/${p.slug}`, p.name, 420)),
     at('/experience', 'Experience', 1100),
     at('/blog', 'Notes', 1300),
+    ...notes.map((n) => at(`/blog/${n.slug}`, n.name, 420)),
     ...posts.map((p) => at(`/blog/${p.slug}`, 'Note', 420)),
     at('/contact', 'Contact', 1300),
   ];

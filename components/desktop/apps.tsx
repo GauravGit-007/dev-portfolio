@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { Clip } from '../clip';
 import { ContactForm } from '../contact-form';
 import { BlackHole, Worlds } from '../multiverse';
+import { Problems } from '../notes';
 import { PostBody } from '../post-body';
+import { getNote, notes, period, problemCount } from '@/lib/data/notes';
 import { posts } from '@/lib/data/posts';
 import { education, jobs, profile, toolbox } from '@/lib/data/profile';
 import { archiveProjects, getProject, mainProjects, projects } from '@/lib/data/projects';
@@ -50,6 +52,7 @@ function ProjectApp({ slug }: { slug: string }) {
         <Link href="/projects">All projects</Link>
         {p.live && <a href={p.live}>Run it live</a>}
         <a href={p.repo}>View the code</a>
+        {getNote(slug) && <Link href={`/blog/${slug}`}>What went wrong</Link>}
       </div>
       <div className="doc">
         <header><Folder color={p.color} sprite={p.sprite} /><div><h1>{p.name}</h1><p>{p.kind}, {p.year}</p></div></header>
@@ -92,6 +95,8 @@ const AboutApp = () => (
 
 const NotesApp = () => (
   <div className="files list">
+    <p>{problemCount} problems from {notes.length} projects: what broke, why, and what fixed it.</p>
+    {notes.map((n) => <Link key={n.slug} href={`/blog/${n.slug}`} className="file"><Icon name="text" /><span>{n.name}</span><small>{n.problems.length} problems, {period(n)}</small></Link>)}
     {posts.map((p) => <Link key={p.slug} href={`/blog/${p.slug}`} className="file"><Icon name="text" /><span>{p.title}</span><small>{formatDate(p.date)}</small></Link>)}
   </div>
 );
@@ -167,11 +172,13 @@ export function getApp(id: string, open: (id: string) => void): App {
   const project = section === 'projects' && slug ? getProject(slug) : undefined;
   const post = section === 'blog' && slug ? posts.find((p) => p.slug === slug) : undefined;
   if (project) return { title: project.name, icon: <Folder color={project.color} sprite={project.sprite} />, body: <ProjectApp slug={slug} />, size: [780, 600] };
+  const note = section === 'blog' && slug ? getNote(slug) : undefined;
+  if (note) return { title: `${fileName(note.slug)} - Notepad`, icon: <Icon name="text" />, body: <><div className="toolbar"><Link href="/blog">All notes</Link>{note.project && <Link href={`/projects/${note.project}`}>The project</Link>}</div><div className="doc"><h1>{note.name}</h1><p>{period(note)}</p><p className="big">{note.text}</p>{note.read && <p><Link href={`/blog/${note.read.slug}`}>{note.read.title}</Link></p>}<Problems note={note} /></div></>, size: [760, 620] };
   if (post) return { title: `${fileName(post.slug)} - Notepad`, icon: <Icon name="text" />, body: <div className="doc note"><h1>{post.title}</h1><p>{formatDate(post.date)}</p><PostBody content={post.content} /></div>, size: [680, 560] };
   switch (id) {
     case '/projects': return { title: 'Projects', icon: <Folder />, body: <ProjectsApp />, size: [820, 540] };
     case '/experience': return { title: 'Experience', icon: <Icon name="work" />, body: <ExperienceApp />, size: [700, 560] };
-    case '/blog': return { title: 'Notes', icon: <Folder color="#8fc7ff" />, body: <NotesApp />, size: [600, 340] };
+    case '/blog': return { title: 'Notes', icon: <Folder color="#8fc7ff" />, body: <NotesApp />, size: [680, 580] };
     case '/contact': return { title: 'New message', icon: <Icon name="mail" />, body: <div className="doc"><p>To: <a href={`mailto:${profile.email}`}>{profile.email}</a></p><ContactForm /></div>, size: [560, 600] };
     case 'app:about': return { title: 'About me', icon: <Icon name="person" />, body: <AboutApp />, size: [640, 540] };
     case 'app:terminal': return { title: 'Terminal', icon: <Icon name="terminal" />, body: <TerminalApp open={open} />, size: [680, 400] };
