@@ -1,8 +1,8 @@
 export const styles = [
   { id: 'console', name: 'Console' },
   { id: 'road', name: 'Road trip' },
-  { id: 'gazette', name: 'Newspaper' },
-  { id: 'atlas', name: 'Star map' },
+  { id: 'desktop', name: 'Desktop' },
+  { id: 'motion', name: 'In motion' },
 ] as const;
 
 export type StyleId = (typeof styles)[number]['id'];

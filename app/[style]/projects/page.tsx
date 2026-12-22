@@ -1,3 +1,4 @@
+import { MotionProjects } from '@/components/motion/projects';
 import { Cartridge } from '@/components/cartridge';
 import { archiveProjects, mainProjects } from '@/lib/data/projects';
 import { StyleId } from '@/lib/styles';
@@ -10,11 +11,14 @@ export const metadata = {
 const headings: Record<StyleId, string> = {
   console: 'Pick a cartridge',
   road: 'Pick a stop',
-  gazette: 'All the stories',
-  atlas: 'Every star on the map',
+  desktop: 'Projects',
+  motion: 'Projects',
 };
 
 export default function ProjectsPage({ params }: { params: { style: StyleId } }) {
+  if (params.style === 'desktop') return null; // shown as a window instead
+  if (params.style === 'motion') return <MotionProjects />;
+
   return (
     <>
       <section className="band page-head">

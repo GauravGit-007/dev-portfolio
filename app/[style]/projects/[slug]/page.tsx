@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { MotionProject } from '@/components/motion/project';
 import { Clip } from '@/components/clip';
 import { Sprite } from '@/components/sprite';
 import { getProject, projects } from '@/lib/data/projects';
+import { StyleId } from '@/lib/styles';
 
-type Props = { params: { slug: string } };
+type Props = { params: { style: StyleId; slug: string } };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -17,6 +19,8 @@ export function generateMetadata({ params }: Props) {
 export default function ProjectPage({ params }: Props) {
   const project = getProject(params.slug);
   if (!project) notFound();
+  if (params.style === 'desktop') return null; // shown as a window instead
+  if (params.style === 'motion') return <MotionProject project={project} />;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (

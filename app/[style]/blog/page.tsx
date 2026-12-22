@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import { PageHead } from '@/components/page-head';
+import { StyleId } from '@/lib/styles';
 import { posts } from '@/lib/data/posts';
 import { formatDate } from '@/lib/utils';
 
 export const metadata = { title: 'Notes', description: 'What I learned while building things.' };
 
-export default function BlogPage() {
+export default function BlogPage({ params }: { params: { style: StyleId } }) {
+  if (params.style === 'desktop') return null; // shown as a window instead
   return (
     <>
-      <section className="band page-head">
-        <div className="wrap"><h1>Notes</h1><p>What I learned while building things.</p></div>
-      </section>
+      <PageHead style={params.style} title="Notes" text="What I learned while building things." />
       <section className="band">
         <div className="wrap">
           {posts.map((p) => (

@@ -216,8 +216,8 @@ aside > h2:first-child { margin-top: 0; }
 .job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 20px 56px; }
 .job + .job { margin-top: 56px; padding-top: 56px; border-top: 2px solid var(--ink); }
 .job h2 { font-size: 26px; margin-bottom: 10px; }
-.medal strong { font: 400 clamp(38px, 5vw, 60px)/1 var(--display); color: var(--sun); }
-.medal p + p { margin-top: 12px; font-size: 19px; }
+.medal strong { font: 400 clamp(30px, 3.6vw, 46px)/1.1 var(--display); color: var(--sun); }
+.medal p { margin-top: 14px; font-size: 19px; }
 .post-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 32px; padding: 26px 0; border-bottom: 2px solid var(--ink); }
 .post-row h2 { font-size: 24px; margin-bottom: 8px; }
 .post-row h2 a { text-decoration: none; }

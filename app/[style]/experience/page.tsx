@@ -1,3 +1,5 @@
+import { PageHead } from '@/components/page-head';
+import { StyleId } from '@/lib/styles';
 import { education, jobs, toolbox } from '@/lib/data/profile';
 
 export const metadata = {
@@ -5,16 +7,13 @@ export const metadata = {
   description: 'Work experience, education and tools of Gaurav Jha, AI/ML engineer.',
 };
 
-export default function ExperiencePage() {
+export default function ExperiencePage({ params }: { params: { style: StyleId } }) {
+  if (params.style === 'desktop') return null; // shown as a window instead
   return (
     <>
-      <section className="band page-head">
-        <div className="wrap">
-          <h1>Experience</h1>
-          <p>From full-stack training to shipping AI systems.</p>
-          <a href="/resume.pdf" className="button">Resume (PDF)</a>
-        </div>
-      </section>
+      <PageHead style={params.style} title="Experience" text="From full-stack training to shipping AI systems.">
+        <a href="/resume.pdf" className="button">Resume (PDF)</a>
+      </PageHead>
       <section className="band">
         <div className="wrap">
           {jobs.map((j) => (
@@ -33,9 +32,8 @@ export default function ExperiencePage() {
             <p>{education.school}<br />{education.period}</p>
           </div>
           <div className="medal">
-            <strong>{education.cgpa}</strong>
-            <p>CGPA</p>
-            <p>{education.award}</p>
+            <strong>{education.award}</strong>
+            <p>{education.awardNote}</p>
           </div>
         </div>
       </section>

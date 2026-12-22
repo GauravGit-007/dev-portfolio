@@ -35,8 +35,8 @@ export const education = {
   degree: 'B.Tech in Computer Science and Engineering',
   school: 'Sanskriti University, Mathura',
   period: '2021 – 2025',
-  cgpa: '8.4 / 10',
-  award: 'University Silver Medalist: second-highest marks in the batch',
+  award: 'University Silver Medalist',
+  awardNote: 'Graduated second in the entire batch.',
 };
 
 export const toolbox = [
